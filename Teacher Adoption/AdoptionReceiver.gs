@@ -42,12 +42,35 @@
 //  marked "NOT SENT: daily limit", and you can write to those teachers yourself.
 // ============================================================
 
-const GUIDE_URL    = 'https://github.com/foothold-courses/python/blob/main/TEACHERS_GUIDE.md';
-const START_URL    = 'https://github.com/foothold-courses/python/generate';
-const CLAUDE_URL   = 'https://github.com/foothold-courses/python/blob/main/SETUP_WITH_CLAUDE.md';
-const LICENCE_URL  = 'https://github.com/foothold-courses/python/blob/main/LICENSE.md';
-const COURSE_URL   = 'https://aishugithub.github.io/course_python/';
-const CREDIT_LINE  = 'Foothold Python course by Aishwarya S.';
+// One receiver serves every Foothold course. The course site sends its courseId with
+// each registration (Python's older form sends none, so Python is the default).
+const COURSES = {
+  course_python: {
+    name:    'Foothold Python',
+    guide:   'https://github.com/foothold-courses/python/blob/main/TEACHERS_GUIDE.md',
+    start:   'https://github.com/foothold-courses/python/generate',
+    claude:  'https://github.com/foothold-courses/python/blob/main/SETUP_WITH_CLAUDE.md',
+    licence: 'https://github.com/foothold-courses/python/blob/main/LICENSE.md',
+    site:    'https://aishugithub.github.io/course_python/',
+    credit:  'Foothold Python course by Aishwarya S.',
+  },
+  course_java: {
+    name:    'Foothold Java',
+    guide:   'https://github.com/aishugithub/course_java/blob/main/TEACHERS_GUIDE.md',
+    start:   'https://github.com/aishugithub/course_java/fork',
+    claude:  'https://github.com/aishugithub/course_java/blob/main/SETUP_WITH_CLAUDE.md',
+    licence: 'https://github.com/aishugithub/course_java/blob/main/LICENSE.md',
+    site:    'https://aishugithub.github.io/course_java/',
+    credit:  'Foothold Java course by Aishwarya S.',
+  },
+};
+let COURSE_NAME, GUIDE_URL, START_URL, CLAUDE_URL, LICENCE_URL, COURSE_URL, CREDIT_LINE;
+function useCourse(id) {
+  const c = COURSES[id] || COURSES.course_python;
+  COURSE_NAME = c.name; GUIDE_URL = c.guide; START_URL = c.start; CLAUDE_URL = c.claude;
+  LICENCE_URL = c.licence; COURSE_URL = c.site; CREDIT_LINE = c.credit;
+}
+useCourse('course_python');
 const SENDER_NAME  = 'Aishwarya S · Foothold';
 const NOTIFY_OWNER = true;      // a short "new registration" note to this account's own inbox
 const MAIL_CAP_PER_DAY = 40;
@@ -65,7 +88,7 @@ const REG_COLUMNS = [
   ['Purpose', 'purpose'], ['Expected students', 'students'], ['Planned start', 'start'],
   ['Certificate signed by teacher', 'certificate'], ['Heard from', 'heard'],
   ['GitHub username', 'github'], ['Message', 'message'],
-  ['Welcome email', null], ['Site', null], ['Follow-up', null],
+  ['Welcome email', null], ['Site', null], ['Follow-up', null], ['Course', 'course'],
 ];
 // Column number (1-based) of a Registrations column, by its title.
 function col(title) {
@@ -109,6 +132,7 @@ function register(body) {
   // `website` is a field people never see; only automated form-fillers complete it.
   // They get a normal-looking answer and nothing is stored or sent.
   if (body.website) return reply(true);
+  useCourse(body.course);
 
   // One line of plain text per answer.
   const clean = function (v, max) {
@@ -147,7 +171,7 @@ function register(body) {
   } else {
     try {
       MailApp.sendEmail({
-        to: email, name: SENDER_NAME, subject: 'Your Foothold set-up guide',
+        to: email, name: SENDER_NAME, subject: 'Your ' + COURSE_NAME + ' set-up guide',
         body: welcomeText(name, institution), htmlBody: welcomeHtml(name, institution),
       });
       status = 'Sent ' + new Date().toISOString();
@@ -196,7 +220,7 @@ function welcomeText(name, institution) {
   return [
     'Dear ' + name + ',',
     '',
-    'Thank you for registering to teach with Foothold' + (institution ? ' at ' + institution : '') + '.',
+    'Thank you for registering to teach with ' + COURSE_NAME + (institution ? ' at ' + institution : '') + '.',
     'Here is everything you need to put your own copy of the course online.',
     '',
     'THE SET-UP GUIDE (about 30 minutes, no programming):',
@@ -244,7 +268,7 @@ function welcomeHtml(name, institution) {
   const a = function (url, label) { return '<a href="' + url + '" style="color:#1F5FAD">' + (label || url) + '</a>'; };
   return '<div style="' + MAIL_STYLE + '">'
     + '<p>Dear ' + esc(name) + ',</p>'
-    + '<p>Thank you for registering to teach with <strong>Foothold</strong>' + (institution ? ' at ' + esc(institution) : '') + '. '
+    + '<p>Thank you for registering to teach with <strong>' + esc(COURSE_NAME) + '</strong>' + (institution ? ' at ' + esc(institution) : '') + '. '
     + 'Here is everything you need to put your own copy of the course online.</p>'
     + '<p><a href="' + GUIDE_URL + '" style="display:inline-block;background:#E7A13E;color:#111A2E;font-weight:bold;text-decoration:none;padding:11px 20px;border-radius:8px">Open the set-up guide</a></p>'
     + '<p>It takes about 30 minutes and needs no programming. You need a GitHub account and a Google account; both are free. '
@@ -408,7 +432,11 @@ function setUpAndSendTests() {
     body: welcomeText('Test Teacher', 'Test College'), htmlBody: welcomeHtml('Test Teacher', 'Test College') });
   MailApp.sendEmail({ to: me, name: SENDER_NAME, subject: 'TEST · How is Foothold going? Can I help?',
     body: followUpText('Test Teacher', true), htmlBody: followUpHtml('Test Teacher', true) });
-  return 'Daily follow-up check switched on. Two test emails sent to ' + me;
+  useCourse('course_java');
+  MailApp.sendEmail({ to: me, name: SENDER_NAME, subject: 'TEST · Your Foothold Java set-up guide',
+    body: welcomeText('Test Teacher', 'Test College'), htmlBody: welcomeHtml('Test Teacher', 'Test College') });
+  useCourse('course_python');
+  return 'Daily follow-up check switched on. Three test emails sent to ' + me;
 }
 
 // ── Shared ──────────────────────────────────────────────────────────────────
@@ -420,6 +448,9 @@ function tab(name, header) {
     sheet = ss.insertSheet(name);
     sheet.appendRow(header);
     sheet.setFrozenRows(1);
+  } else if (sheet.getLastColumn() < header.length) {
+    // A column was added to this file after the tab was made: give it its title.
+    sheet.getRange(1, 1, 1, header.length).setValues([header]);
   }
   return sheet;
 }
