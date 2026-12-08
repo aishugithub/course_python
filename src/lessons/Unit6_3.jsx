@@ -83,7 +83,7 @@ const tri = (n, f) => Array.from({ length: n }, (_, k) => f(k + 1)).join("\n");
 const isPrime = (n) => { if (n < 2) return false; for (let d = 2; d < n; d++) if (n % d === 0) return false; return true; };
 const EX = {
   firstmult: {
-    id: "firstmult", kind: "type", title: "while True … break",
+    id: "firstmult", kind: "type", typeLines: [1, 2, 5], title: "while True … break",
     task: <>A loop whose condition is always True can only end with <code>break</code>. This finds the first multiple of 7 after the number typed.</>,
     show: 'n = int(input("Start after: "))\nwhile True:\n    n += 1\n    if n % 7 == 0:\n        break\nprint("First multiple of 7:", n)',
     tests: [{ inputs: ["30"], expect: "Start after: 30\nFirst multiple of 7: 35" }, { inputs: ["35"], expect: "Start after: 35\nFirst multiple of 7: 42", hidden: true }],
@@ -105,7 +105,7 @@ const EX = {
     solution: 'secret = "python123"\nfound = False\nfor attempt in range(3):\n    pw = input("Password: ")\n    if pw == secret:\n        found = True\n        break\n    print("Wrong password")\nif found:\n    print("Welcome!")\nelse:\n    print("Account locked")',
   },
   skip3: {
-    id: "skip3", kind: "type", title: "continue: skip a round",
+    id: "skip3", kind: "type", typeLines: [2, 3], title: "continue: skip a round",
     task: <>Print 1 to 10 on one line, skipping multiples of 3.</>,
     show: 'for i in range(1, 11):\n    if i % 3 == 0:\n        continue\n    print(i, end=" ")',
     tests: [{ expect: "1 2 4 5 7 8 10" }],
@@ -126,7 +126,7 @@ const EX = {
     solution: 'total = 0\npresent = 0\nfor i in range(5):\n    mark = int(input("Mark: "))\n    if mark == -1:\n        continue\n    total += mark\n    present += 1\nprint(f"Present: {present}")\nprint(f"Average: {total / present:.1f}")',
   },
   grid: {
-    id: "grid", kind: "type", title: "A loop inside a loop",
+    id: "grid", kind: "type", typeLines: [2, 4], title: "A loop inside a loop",
     task: <>The program from the stepper above. Type it and check the shape of the output.</>,
     show: 'for row in range(1, 4):\n    for col in range(1, 5):\n        print(row * col, end=" ")\n    print()',
     tests: [{ expect: "1 2 3 4\n2 4 6 8\n3 6 9 12" }],

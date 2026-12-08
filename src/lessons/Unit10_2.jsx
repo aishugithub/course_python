@@ -53,7 +53,7 @@ const movieOut = (lines) => {
 
 const EX = {
   init: {
-    id: "init", kind: "type", title: "Build a complete object in one line",
+    id: "init", kind: "type", typeLines: [2, 3, 6], title: "Build a complete object in one line",
     task: <><code>__init__</code> (two underscores each side) runs automatically every time an object is built. <code>self</code> is the object being built.</>,
     show: 'class Student:\n    def __init__(self, name, mark):\n        self.name = name\n        self.mark = mark\n\ns1 = Student("Priya", 87)\ns2 = Student("Arun", 62)\nprint(s1.name, s1.mark)\nprint(s2.name, s2.mark)',
     tests: [{ expect: "Priya 87\nArun 62" }],

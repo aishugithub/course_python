@@ -35,7 +35,7 @@ const explorerCheck = (csv) => figVar("fig1") + `assert _f.data and _f.data[0].t
 
 const EX = {
   first: {
-    ...PX, id: "first", kind: "type", title: "A chart you can touch",
+    ...PX, id: "first", kind: "type", typeLines: [2, 8, 9], title: "A chart you can touch",
     task: <><code>plotly.express</code> (as <code>px</code>) makes charts that live in a web page: hover a bar to see its value, drag to zoom, double-click to reset. One call builds the figure; <code>fig.show()</code> displays it.</>,
     show: 'import pandas as pd\nimport plotly.express as px\n\ndf = pd.DataFrame({\n    "Name": ["Asha", "Ben", "Chen", "Dev", "Esha"],\n    "Marks": [82, 35, 67, 91, 58],\n})\nfig = px.bar(df, x="Name", y="Marks", title="Marks by student")\nfig.show()',
     tests: [{ post: figVar("fig") + titled("Marks by student") + `assert _f.data[0].type == "bar", "Use px.bar."\nassert ${nums("_f.data[0].y")} == [82, 35, 67, 91, 58], "y should be the Marks column."\n` + shown }],
@@ -68,7 +68,7 @@ const EX = {
     solution: 'import pandas as pd\nimport plotly.express as px\n\ndf = pd.read_csv("sales.csv")\ndf["Revenue"] = df["Qty"] * df["Price"]\nby_cat = df.groupby("Category")["Revenue"].sum().reset_index()\nfig = px.pie(by_cat, values="Revenue", names="Category", hole=0.4, title="Where the money comes from")\nfig.show()',
   },
   style: {
-    ...PX, id: "style", kind: "type", title: "Polish the figure",
+    ...PX, id: "style", kind: "type", typeLines: [6, 7, 8], title: "Polish the figure",
     task: <>Once a figure exists, change it: <code>update_layout</code> for the whole chart (titles, theme), <code>update_traces</code> for the marks themselves (colour, text).</>,
     show: 'import pandas as pd\nimport plotly.express as px\n\ndf = pd.DataFrame({"Name": ["Asha", "Ben", "Chen"], "Marks": [82, 35, 67]})\nfig = px.bar(df, x="Name", y="Marks", text="Marks")\nfig.update_layout(title="Marks", xaxis_title="Student", template="plotly_white")\nfig.update_traces(marker_color="teal", textposition="outside")\nfig.show()',
     tests: [{ post: figVar("fig") + `assert _f.layout.xaxis.title.text == "Student", "update_layout(xaxis_title=\\"Student\\")"\nassert _f.data[0].marker.color == "teal", "update_traces(marker_color=\\"teal\\")"\nassert _f.data[0].textposition == "outside", "update_traces(textposition=\\"outside\\")"\nassert _f.layout.template.layout.paper_bgcolor == "white", "template=\\"plotly_white\\""\n` + shown }],

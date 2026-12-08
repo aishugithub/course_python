@@ -54,7 +54,7 @@ const EX = {
     solution: 'line = input("Marks: ")\ntotal = 0\nfor m in line.split():\n    total += int(m)\nprint("Total:", total)',
   },
   first: {
-    id: "first", kind: "type", title: "try / except",
+    id: "first", kind: "type", typeLines: [1, 2, 5], title: "try / except",
     task: <>Some errors can't be checked in advance with an if — you only find out when <code>int()</code> tries. Put the risky line inside <code>try:</code>; if a <code>ValueError</code> happens, Python jumps to <code>except ValueError:</code> instead of crashing.</>,
     show: 'raw = input("Mark: ")\ntry:\n    mark = int(raw)\n    print("Saved:", mark)\nexcept ValueError:\n    print("That\'s not a whole number")\nprint("Program still running")',
     tests: [{ inputs: ["eighty"], expect: "Mark: eighty\nThat's not a whole number\nProgram still running" }, { inputs: ["75"], expect: "Mark: 75\nSaved: 75\nProgram still running", hidden: true }],

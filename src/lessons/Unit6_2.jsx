@@ -70,7 +70,7 @@ const lines = (arr) => arr.join("\n");
 const fizz = (n) => Array.from({ length: n }, (_, k) => { const i = k + 1; return i % 15 === 0 ? "FizzBuzz" : i % 3 === 0 ? "Fizz" : i % 5 === 0 ? "Buzz" : String(i); });
 const EX = {
   first: {
-    id: "first", kind: "type", title: "Your first for loop",
+    id: "first", kind: "type", typeLines: [1, 3], title: "Your first for loop",
     task: <>Same output as your first while loop in Unit 6.1 — in two lines.</>,
     show: 'for i in range(1, 6):\n    print(i)\nprint("Done")',
     tests: [{ expect: "1\n2\n3\n4\n5\nDone" }],
@@ -79,7 +79,7 @@ const EX = {
     solution: 'for i in range(1, 6):\n    print(i)\nprint("Done")',
   },
   ranges: {
-    id: "ranges", kind: "type", title: "Three ranges",
+    id: "ranges", kind: "type", typeLines: [1, 4, 7], title: "Three ranges",
     task: <>Each loop prints its numbers on one line, using <code>end=" "</code> from Unit 4.5. The empty <code>print()</code> then ends the line. Predict all three lines first.</>,
     show: 'for i in range(5):\n    print(i, end=" ")\nprint()\nfor i in range(2, 11, 2):\n    print(i, end=" ")\nprint()\nfor i in range(10, 0, -1):\n    print(i, end=" ")',
     minLines: 9,

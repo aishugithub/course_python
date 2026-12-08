@@ -19,7 +19,7 @@ const expense = (start, cat, amt) => {
 
 const EX = {
   roundtrip: {
-    id: "roundtrip", kind: "type", title: "Write a file, read it back",
+    id: "roundtrip", kind: "type", typeLines: [1, 2, 6], title: "Write a file, read it back",
     task: <><code>with open(name, mode) as f:</code> opens a file and closes it automatically at the end of the block. Mode <code>"w"</code> writes; no mode means read. <code>write</code> does <strong>not</strong> add a newline — you do.</>,
     show: 'with open("names.txt", "w") as f:\n    f.write("Priya\\n")\n    f.write("Arun\\n")\n\nwith open("names.txt") as f:\n    text = f.read()\nprint(text)',
     tests: [{ setup: files({ "names.txt": null }), expect: "Priya\nArun" }],
@@ -27,7 +27,7 @@ const EX = {
     solution: 'with open("names.txt", "w") as f:\n    f.write("Priya\\n")\n    f.write("Arun\\n")\n\nwith open("names.txt") as f:\n    text = f.read()\nprint(text)',
   },
   modes: {
-    id: "modes", kind: "type", title: '"w" erases, "a" appends',
+    id: "modes", kind: "type", typeLines: [5, 8], title: '"w" erases, "a" appends',
     task: <>Predict the final file before running. Opening with <code>"w"</code> empties the file first — a classic way to lose data.</>,
     show: 'with open("log.txt", "w") as f:\n    f.write("first\\n")\nwith open("log.txt", "w") as f:\n    f.write("second\\n")\nwith open("log.txt", "a") as f:\n    f.write("third\\n")\n\nwith open("log.txt") as f:\n    print(f.read())',
     tests: [{ setup: files({ "log.txt": null }), expect: "second\nthird" }],
@@ -66,7 +66,7 @@ const EX = {
     solution: 'marks = {}\nwith open("marks.txt") as f:\n    for line in f:\n        name, mark = line.strip().split(",")\n        marks[name] = int(mark)\ntop = ""\nbest = -1\nfor name, mark in marks.items():\n    if mark > best:\n        best = mark\n        top = name\nprint(f"Students: {len(marks)}")\nprint(f"Average: {sum(marks.values()) / len(marks):.2f}")\nprint(f"Topper: {top} ({best})")',
   },
   csvmod: {
-    id: "csvmod", kind: "type", title: "Let the csv module split the line",
+    id: "csvmod", kind: "type", typeLines: [1, 5, 7], title: "Let the csv module split the line",
     task: <><code>marks.csv</code> starts with a heading line <code>name,mark</code>, and one name is written as <code>"KUMAR, ARUN"</code>, with a comma inside the quotes. <code>split(",")</code> would cut that name in two. Python's <code>csv</code> module knows the rules of such files. <code>next(rows)</code> skips the heading line.</>,
     show: 'import csv\n\ntotal = 0\nwith open("marks.csv", newline="") as f:\n    rows = csv.reader(f)\n    next(rows)\n    for name, mark in rows:\n        print(name, "->", mark)\n        total += int(mark)\nprint("Total:", total)',
     tests: [

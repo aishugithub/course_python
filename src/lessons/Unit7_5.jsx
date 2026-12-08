@@ -47,7 +47,7 @@ const attendance = (cls, pres) => {
 };
 const EX = {
   dedupe: {
-    id: "dedupe", kind: "type", title: "Duplicates vanish",
+    id: "dedupe", kind: "type", typeLines: [2, 3, 6], title: "Duplicates vanish",
     task: <>A set keeps each value at most once. Sets have no fixed order, so we print them through <code>sorted()</code>. Note the last line: <code>{"{}"}</code> is an empty <em>dictionary</em>.</>,
     show: 'names = ["Priya", "Arun", "Priya", "Meena", "Arun"]\nunique = set(names)\nprint(len(names), len(unique))\nprint(sorted(unique))\ns = {3, 1, 2}\ns.add(2)\ns.add(5)\nprint(sorted(s))\nprint(type({}), type(set()))',
     minLines: 10,
@@ -75,7 +75,7 @@ const EX = {
     solution: 'seen = set()\nseen.add("Priya")\nprint(seen)',
   },
   ops: {
-    id: "ops", kind: "type", title: "Union, intersection, difference",
+    id: "ops", kind: "type", typeLines: [3, 4, 5], title: "Union, intersection, difference",
     task: <>The widget above, as code.</>,
     show: 'a = {"Math", "Physics", "CS"}\nb = {"Physics", "CS", "Bio"}\nprint(sorted(a | b))\nprint(sorted(a & b))\nprint(sorted(a - b))\nprint(sorted(a ^ b))',
     tests: [{ expect: "['Bio', 'CS', 'Math', 'Physics']\n['CS', 'Physics']\n['Math']\n['Bio', 'Math']" }],

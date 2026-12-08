@@ -67,7 +67,7 @@ const bill = (orders) => {
 const countIn = (line) => { const c = {}; line.split(" ").forEach((g) => { c[g] = (c[g] || 0) + 1; }); return c; };
 const EX = {
   basics: {
-    id: "basics", kind: "type", title: "Your first dictionary",
+    id: "basics", kind: "type", typeLines: [2, 3, 4], title: "Your first dictionary",
     task: <>Curly braces, <code>key: value</code> pairs. Look up with the key in square brackets; assigning to a new key adds it, to an existing key overwrites it.</>,
     show: 'marks = {"PRIYA": 87, "ARUN": 72}\nprint(marks["PRIYA"])\nmarks["MEENA"] = 95\nmarks["ARUN"] = 75\nprint(marks)\nprint(len(marks), "ARUN" in marks, 72 in marks)',
     tests: [{ expect: "87\n{'PRIYA': 87, 'ARUN': 75, 'MEENA': 95}\n3 True False" }],
@@ -83,7 +83,7 @@ const EX = {
     solution: 'phonebook = {"Priya": "98765 43210", "Arun": "91234 56789"}\nname = input("Name: ")\nprint(phonebook.get(name, "Not found"))',
   },
   loop: {
-    id: "loop", kind: "type", title: "Looping over a dictionary",
+    id: "loop", kind: "type", typeLines: [2, 4], title: "Looping over a dictionary",
     task: <><code>.items()</code> gives <code>(key, value)</code> tuples — unpack them, as in Unit 7.4. <code>.values()</code> gives just the values.</>,
     show: 'marks = {"PRIYA": 87, "ARUN": 72, "MEENA": 95}\nfor name, mark in marks.items():\n    print(f"{name}: {mark}")\nprint(sum(marks.values()))\nprint(list(marks.keys()))',
     tests: [{ expect: "PRIYA: 87\nARUN: 72\nMEENA: 95\n254\n['PRIYA', 'ARUN', 'MEENA']" }],
@@ -136,7 +136,7 @@ const EX = {
     solution: 'stock = {"pen": 40, "pencil": 25, "eraser": 0}\nitem = input("Remove: ")\nif item in stock:\n    del stock[item]\n    print(f"Removed {item}")\nelse:\n    print("No such item")\nprint(stock)',
   },
   table: {
-    id: "table", kind: "type", title: "A list of dictionaries",
+    id: "table", kind: "type", typeLines: [5, 6], title: "A list of dictionaries",
     task: <>Real data often looks like this: a list of records where each record is a dictionary with named fields. (It's exactly the shape of a spreadsheet — and of the Pandas tables in Module 12.)</>,
     show: 'students = [\n    {"name": "Priya", "dept": "CSE", "cgpa": 8.7},\n    {"name": "Arun", "dept": "ECE", "cgpa": 7.9},\n]\nfor s in students:\n    print(f"{s[\'name\']} ({s[\'dept\']}): {s[\'cgpa\']}")',
     tests: [{ expect: "Priya (CSE): 8.7\nArun (ECE): 7.9" }],

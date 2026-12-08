@@ -200,7 +200,7 @@ function PythonVsC() {
 // ── Exercise specs ──
 const EX = {
   counter: {
-    id: "counter", kind: "type", title: "A score that remembers",
+    id: "counter", kind: "type", typeLines: [1, 3], title: "A score that remembers",
     task: <>Type this program. Predict the three numbers before you run it.</>,
     show: "score = 0\nprint(score)\nscore = score + 1\nprint(score)\nscore = score + 1\nprint(score)",
     tests: [{ expect: "0\n1\n2" }],
@@ -208,7 +208,7 @@ const EX = {
     solution: "score = 0\nprint(score)\nscore = score + 1\nprint(score)\nscore = score + 1\nprint(score)",
   },
   tags: {
-    id: "tags", kind: "type", title: "Two tags, one value",
+    id: "tags", kind: "type", typeLines: [2, 3], title: "Two tags, one value",
     task: <>The exam trap from the last step of the memory walkthrough. <strong>Before running</strong>, decide: what will <code>best</code> print? Then type it and check.</>,
     show: 'score = 10\nbest = score\nscore = 25\nprint("score:", score)\nprint("best:", best)',
     tests: [{ expect: "score: 25\nbest: 10" }],
@@ -282,7 +282,7 @@ const EX = {
     solution: 'first_name = "Meena"\nsecond_place = "Arun"\nprint(first_name, second_place)',
   },
   types: {
-    id: "types", kind: "type", title: "Ask Python for the type",
+    id: "types", kind: "type", typeLines: [1, 3, 5], title: "Ask Python for the type",
     task: <>Type it and run. Look at the last line carefully.</>,
     show: 'print(type(18))\nprint(type(8.7))\nprint(type("Priya"))\nprint(type(True))\nprint(type("18"))',
     tests: [{ expect: "<class 'int'>\n<class 'float'>\n<class 'str'>\n<class 'bool'>\n<class 'str'>" }],

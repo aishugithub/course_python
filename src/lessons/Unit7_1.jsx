@@ -79,7 +79,7 @@ function MethodLab() {
 // ── Exercise specs ──
 const EX = {
   index: {
-    id: "index", kind: "type", title: "Index into a string",
+    id: "index", kind: "type", typeLines: [2, 4, 5], title: "Index into a string",
     task: <>Predict each line. Remember: the first character is at index 0.</>,
     show: 'roll = "22CS1042"\nprint(roll[0])\nprint(roll[2])\nprint(roll[-1])\nprint(len(roll))',
     tests: [{ expect: "2\nC\n2\n8" }],
@@ -106,7 +106,7 @@ const EX = {
     solution: 'roll = input("Roll: ")\nprint("Year:", roll[0:2])\nprint("Branch:", roll[2:4])\nprint("Number:", roll[4:])',
   },
   steps: {
-    id: "steps", kind: "type", title: "Slices with a step",
+    id: "steps", kind: "type", typeLines: [2, 4, 5], title: "Slices with a step",
     task: <>A third number in a slice is the step — like range(). A step of −1 walks backwards: the classic way to reverse a string.</>,
     show: 'word = "PYTHON"\nprint(word[1:4])\nprint(word[:3])\nprint(word[::2])\nprint(word[::-1])',
     tests: [{ expect: "YTH\nPYT\nPTO\nNOHTYP" }],
@@ -126,7 +126,7 @@ const EX = {
     solution: 'word = input("Word: ")\ncount = 0\nfor ch in word:\n    if ch in "aeiou":\n        count += 1\nprint(f"Vowels: {count}")',
   },
   methods: {
-    id: "methods", kind: "type", title: "Seven useful methods",
+    id: "methods", kind: "type", typeLines: [2, 3, 7], title: "Seven useful methods",
     task: <>A method is a function that belongs to a value; you call it with a dot: <code>name.upper()</code>. Predict, then run.</>,
     show: 'name = "  priya sharma  "\nclean = name.strip()\nprint(clean.title())\nprint(clean.upper())\nprint(clean.count("a"))\nprint(clean.find("sharma"))\nprint(clean.replace("sharma", "s."))\nprint(clean.startswith("pri"))',
     minLines: 9,

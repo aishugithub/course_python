@@ -7,6 +7,7 @@
 // Spec fields (see .claude/skills/foothold-code-lesson/SKILL.md):
 //   id, kind ("type"|"write"|"fix"|"complete"|"modify"|"make"), title, task (JSX)
 //   show (reference code for type-along; showLabel renames its header, e.g. a file the program reads), starter, solution, hints[]
+//   typeLines[] (kind "type"): line numbers of `show` the learner types; the rest is pre-filled (see typeLines.js)
 //   tests[]: { inputs[], expect?, check?(stdout, res) => msg|null, hidden?, label? }
 //   requires[] / forbids[]: AST rules → { node|call|name|text|constant, min|max, msg }
 //   post: Python asserts run after the code (variables are in scope)
@@ -19,10 +20,12 @@ import CodeEditor from "./CodeEditor.jsx";
 import { runPython, onStatus, warmUp } from "./pyRunner.js";
 import { coach, norm } from "./errorCoach.js";
 import { grade } from "./grade.js";
+import { starterOf } from "./typeLines.js";
 import { T, CODE_FONT, MONO, tint } from "./theme.js";
 
 const KIND = {
   type: { label: "TYPE IT", color: T.blue, verb: "Type this program yourself, then run it." },
+  typeGaps: { label: "TYPE IT", color: T.blue, verb: "Type the missing ✎ lines yourself, then run it." },
   write: { label: "WRITE IT", color: T.green, verb: "Write the program from scratch." },
   fix: { label: "FIX IT", color: T.red, verb: "This code is broken. Run it, read the error, fix it." },
   complete: { label: "COMPLETE IT", color: T.purple, verb: "Fill in the missing part." },
@@ -132,10 +135,22 @@ function CoachCard({ c }) {
   );
 }
 
+// The reference program with the lines to type highlighted and marked ✎.
+function ShowLines({ code, lines }) {
+  const set = new Set(lines);
+  return code.split("\n").map((l, i) => (
+    <div key={i} style={set.has(i + 1) ? { background: tint(T.amber, "2E"), boxShadow: `inset 3px 0 0 ${T.amber}`, margin: "0 -12px", padding: "0 12px", fontWeight: 600 } : undefined}>
+      {l || " "}{set.has(i + 1) && <span style={{ color: T.bronze, fontWeight: 400 }}>{"   ✎"}</span>}
+    </div>
+  ));
+}
+
 export default function CodeExercise({ spec, solved = false, onPass, storageKey }) {
-  const kind = KIND[spec.kind] || KIND.write;
+  const kind = (spec.kind === "type" && spec.typeLines?.length ? KIND.typeGaps : KIND[spec.kind]) || KIND.write;
+  const starter = useMemo(() => starterOf(spec), [spec]);
   const key = `fh-code:${storageKey || spec.id}`;
-  const [code, setCode] = useState(() => store.get(key) ?? spec.starter ?? "");
+  // An untouched empty save (from before an exercise was half-filled) gives way to the starter.
+  const [code, setCode] = useState(() => { const s = store.get(key); return s != null && (s.trim() || !starter) ? s : starter; });
   const [pyStatus, setPyStatus] = useState("idle");
   const [busy, setBusy] = useState(null); // null | "run" | "check"
   const [phase, setPhase] = useState("");
@@ -232,9 +247,9 @@ export default function CodeExercise({ spec, solved = false, onPass, storageKey 
           {(spec.show || predict) && (
             <div style={{ marginTop: 12 }}>
               <div style={{ fontFamily: MONO, fontSize: 10.5, letterSpacing: 1.2, color: T.bronze, marginBottom: 4 }}>
-                {predict ? `TRACE THIS PROGRAM${spec.inputs?.length ? ` — THE USER TYPES ${spec.inputs.map((x) => `"${x}"`).join(", ")}` : ""}` : spec.showLabel || "TYPE THIS — DON'T COPY"}
+                {predict ? `TRACE THIS PROGRAM${spec.inputs?.length ? ` — THE USER TYPES ${spec.inputs.map((x) => `"${x}"`).join(", ")}` : ""}` : spec.showLabel || (spec.typeLines?.length ? "TYPE THE ✎ LINES — DON'T COPY" : "TYPE THIS — DON'T COPY")}
               </div>
-              <pre style={{ margin: 0, fontFamily: CODE_FONT, fontSize: 14, lineHeight: 1.6, background: T.surface, border: `1px dashed ${T.borderStrong}`, borderRadius: 8, padding: "10px 12px", color: T.text, userSelect: "none", whiteSpace: "pre-wrap" }}>{predict ? spec.code : spec.show}</pre>
+              <pre style={{ margin: 0, fontFamily: CODE_FONT, fontSize: 14, lineHeight: 1.6, background: T.surface, border: `1px dashed ${T.borderStrong}`, borderRadius: 8, padding: "10px 12px", color: T.text, userSelect: "none", whiteSpace: "pre-wrap", fontVariantLigatures: "none" }}>{predict ? spec.code : spec.typeLines?.length ? <ShowLines code={spec.show} lines={spec.typeLines} /> : spec.show}</pre>
             </div>
           )}
 
@@ -296,8 +311,8 @@ export default function CodeExercise({ spec, solved = false, onPass, storageKey 
           <div style={{ display: "flex", gap: 8, marginTop: 10, flexWrap: "wrap", alignItems: "center" }}>
             {!predict && <button onClick={run} disabled={!!busy || pyStatus === "failed"} style={btn(T.navy, "#fff", !!busy)}>{busy === "run" ? "Running…" : "▶ Run"}</button>}
             <button onClick={check} disabled={!!busy || pyStatus === "failed"} style={btn(T.green, "#fff", !!busy)}>{busy === "check" ? "Checking…" : predict ? "✓ Check my prediction" : "✓ Check my answer"}</button>
-            {spec.starter !== undefined && code !== (spec.starter || "") && (
-              <button onClick={() => { setCode(spec.starter || ""); setLastRun(null); setSession(null); setVerdict(null); }} style={{ ...btn("transparent", T.slate), border: `1px solid ${T.border}`, fontWeight: 600 }}>↺ Reset</button>
+            {(spec.starter !== undefined || spec.typeLines?.length > 0) && code !== starter && (
+              <button onClick={() => { setCode(starter); setLastRun(null); setSession(null); setVerdict(null); }} style={{ ...btn("transparent", T.slate), border: `1px solid ${T.border}`, fontWeight: 600 }}>↺ Reset</button>
             )}
             <span style={{ fontSize: 12, color: T.muted, marginLeft: "auto" }}>
               {pyStatus === "loading" && !busy && "⏳ Loading Python (first time takes ~10 s)…"}

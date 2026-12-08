@@ -22,7 +22,7 @@ const EX = {
     solution: '# base cases: fib(0) = 0, fib(1) = 1\n# recursive case: fib(n) = fib(n-1) + fib(n-2)\ndef fib(n):\n    if n < 2:\n        return n\n    return fib(n - 1) + fib(n - 2)\n\nn = int(input("n: "))\nfor i in range(n + 1):\n    print(fib(i), end=" ")',
   },
   count: {
-    id: "count", kind: "type", title: "How many calls?",
+    id: "count", kind: "type", typeLines: [2, 5, 7], title: "How many calls?",
     task: <>fib calls itself twice, and each of those calls itself twice… Count every call with a dictionary entry the function updates (a dict passed around, so no global). Predict how fast the count grows before you run it.</>,
     show: 'def fib(n, counter):\n    counter["calls"] += 1\n    if n < 2:\n        return n\n    return fib(n - 1, counter) + fib(n - 2, counter)\n\nfor n in [10, 20, 25]:\n    counter = {"calls": 0}\n    fib(n, counter)\n    print(n, counter["calls"])',
     tests: [{ expect: [10, 20, 25].map((n) => `${n} ${calls(n)}`).join("\n") }],

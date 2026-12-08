@@ -46,7 +46,7 @@ const diceCheck = (out) => {
 
 const EX = {
   tour: {
-    id: "tour", kind: "type", title: "Borrow some maths",
+    id: "tour", kind: "type", typeLines: [1, 3, 6], title: "Borrow some maths",
     task: <>Python ships with hundreds of <strong>modules</strong> — files of ready-made code. <code>import math</code> loads one; then <code>math.</code> reaches inside it.</>,
     show: 'import math\n\nprint(math.sqrt(49))\nprint(math.pi)\nprint(math.ceil(4.2), math.floor(4.8))\nprint(math.gcd(18, 24))',
     tests: [{ expect: "7.0\n3.141592653589793\n5 4\n6" }],

@@ -6,6 +6,7 @@
 //   await selfTest("Unit4_1");
 
 import { grade } from "./grade.js";
+import { starterOf } from "./typeLines.js";
 
 export async function selfTest(unitId) {
   const mod = await import(/* @vite-ignore */ `/course_python/src/lessons/${unitId}.jsx?t=${Date.now()}`);
@@ -13,7 +14,7 @@ export async function selfTest(unitId) {
   const rows = [];
   for (const spec of specs) {
     const sol = spec.solution ? await grade(spec, spec.solution) : null;
-    const start = await grade(spec, spec.starter ?? "");
+    const start = await grade(spec, starterOf(spec));
     rows.push({
       id: spec.id,
       solutionPasses: sol ? sol.ok : "no solution",

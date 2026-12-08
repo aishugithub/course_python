@@ -30,7 +30,7 @@ const wordfreq = (text) => {
 
 const EX = {
   listcomp: {
-    id: "listcomp", kind: "type", title: "Lists in one line",
+    id: "listcomp", kind: "type", typeLines: [1, 2, 5], title: "Lists in one line",
     task: <>A <strong>list comprehension</strong> builds a list from a loop in one expression: <code>[what for item in things if condition]</code>. Read each one aloud: “n times n, for n in 1 to 5”.</>,
     show: 'squares = [n * n for n in range(1, 6)]\nevens = [n for n in range(1, 11) if n % 2 == 0]\nshout = [w.upper() for w in ["hi", "there"]]\n\nprint(squares)\nprint(evens)\nprint(shout)',
     tests: [{ expect: "[1, 4, 9, 16, 25]\n[2, 4, 6, 8, 10]\n['HI', 'THERE']" }],
@@ -76,7 +76,7 @@ const EX = {
     solution: 'prices = {"pen": 10, "book": 60, "bag": 450, "lamp": 110}\n\nsale = {item: round(p * 0.9, 2) for item, p in prices.items()}\ncheap = {item: p for item, p in sale.items() if p < 100}\n\nprint(sale)\nprint(cheap)',
   },
   sortkey: {
-    id: "sortkey", kind: "type", title: "sorted(key=…)",
+    id: "sortkey", kind: "type", typeLines: [3, 7], title: "sorted(key=…)",
     task: <><code>sorted</code> can sort by anything: <code>key=</code> takes a function that turns each item into the value to compare. <code>key=len</code> sorts by length. A <strong>lambda</strong> is a tiny nameless function written inline: <code>lambda s: s[1]</code> means “given s, give back s[1]”.</>,
     show: 'words = ["banana", "fig", "apple", "kiwi"]\nprint(sorted(words))\nprint(sorted(words, key=len))\nprint(sorted(words, key=len, reverse=True))\n\nstudents = [("Asha", 82), ("Ben", 45), ("Chen", 91)]\nprint(sorted(students, key=lambda s: s[1]))\nprint(max(students, key=lambda s: s[1]))',
     tests: [{ expect: "['apple', 'banana', 'fig', 'kiwi']\n['fig', 'kiwi', 'apple', 'banana']\n['banana', 'apple', 'kiwi', 'fig']\n[('Ben', 45), ('Asha', 82), ('Chen', 91)]\n('Chen', 91)" }],
@@ -106,7 +106,7 @@ const EX = {
     solution: 'marks = [int(x) for x in input("Marks: ").split()]\nprint(f"All passed: {all(m >= 40 for m in marks)}")\nprint(f"Any distinction: {any(m >= 75 for m in marks)}")',
   },
   unpack: {
-    id: "unpack", kind: "type", title: "Star unpacking and swaps",
+    id: "unpack", kind: "type", typeLines: [2, 3, 5], title: "Star unpacking and swaps",
     task: <>Unpacking (7.4) gets a <code>*</code>: the starred name collects <em>everything left over</em> into a list. And swapping two variables needs no temporary.</>,
     show: 'scores = [7, 9, 4, 8, 10]\nfirst, *rest = scores\n*others, last = scores\nlow, *middle, high = sorted(scores)\nprint(first, rest)\nprint(last)\nprint(low, middle, high)\n\na, b = 1, 2\na, b = b, a\nprint(a, b)',
     tests: [{ expect: "7 [9, 4, 8, 10]\n10\n4 [7, 8, 9] 10\n2 1" }],
@@ -115,7 +115,7 @@ const EX = {
     solution: 'scores = [7, 9, 4, 8, 10]\nfirst, *rest = scores\n*others, last = scores\nlow, *middle, high = sorted(scores)\nprint(first, rest)\nprint(last)\nprint(low, middle, high)\n\na, b = 1, 2\na, b = b, a\nprint(a, b)',
   },
   args: {
-    id: "args", kind: "type", optional: true, title: "*args: any number of arguments",
+    id: "args", kind: "type", typeLines: [1, 3, 5], optional: true, title: "*args: any number of arguments",
     task: <>A star in front of a parameter collects all the extra arguments into one tuple. That is how <code>print</code> and <code>max</code> accept as many values as you give them.</>,
     show: 'def total(*nums):\n    print(nums)\n    return sum(nums)\n\nprint(total(5, 10))\nprint(total(1, 2, 3, 4))',
     tests: [{ expect: "(5, 10)\n15\n(1, 2, 3, 4)\n10" }],
@@ -124,7 +124,7 @@ const EX = {
     solution: 'def total(*nums):\n    print(nums)\n    return sum(nums)\n\nprint(total(5, 10))\nprint(total(1, 2, 3, 4))',
   },
   hintsdemo: {
-    id: "hintsdemo", kind: "type", optional: true, title: "Type hints: notes for the reader",
+    id: "hintsdemo", kind: "type", typeLines: [1, 4], optional: true, title: "Type hints: notes for the reader",
     task: <>Type hints say what a function expects and returns. Editors and other programmers read them. Python itself does <strong>not</strong> enforce them: watch the second call.</>,
     show: 'def area(length: float, width: float) -> float:\n    return length * width\n\nprint(area(4, 2.5))\nprint(area("ab", 2))',
     tests: [{ expect: "10.0\nabab" }],
@@ -133,7 +133,7 @@ const EX = {
     solution: 'def area(length: float, width: float) -> float:\n    return length * width\n\nprint(area(4, 2.5))\nprint(area("ab", 2))',
   },
   jsondemo: {
-    id: "jsondemo", kind: "type", optional: true, title: "JSON: data as text",
+    id: "jsondemo", kind: "type", typeLines: [1, 4, 6], optional: true, title: "JSON: data as text",
     task: <>JSON is how programs send dictionaries and lists to each other as text (every web API uses it). <code>json.dumps</code> turns Python data into text; <code>json.loads</code> turns the text back.</>,
     show: 'import json\n\nstudent = {"name": "Priya", "marks": [87, 91]}\ntext = json.dumps(student)\nprint(text)\nback = json.loads(text)\nprint(back["marks"][1])',
     tests: [{ expect: '{"name": "Priya", "marks": [87, 91]}\n91' }],

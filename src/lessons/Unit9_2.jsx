@@ -36,7 +36,7 @@ const EX = {
     solution: 'a = input("Total marks: ")\nb = input("Students: ")\ntry:\n    avg = int(a) / int(b)\n    print(f"Average: {avg:.2f}")\nexcept ValueError:\n    print("Please type numbers")\nexcept ZeroDivisionError:\n    print("No students")',
   },
   ase: {
-    id: "ase", kind: "type", title: "except … as e",
+    id: "ase", kind: "type", typeLines: [1, 4, 5], title: "except … as e",
     task: <><code>as e</code> gives you the exception itself; printing it shows Python's message. Useful for logs.</>,
     show: 'for text in ["42", "4.2", "forty"]:\n    try:\n        print(int(text))\n    except ValueError as e:\n        print("Problem:", e)',
     tests: [{ expect: "42\nProblem: invalid literal for int() with base 10: '4.2'\nProblem: invalid literal for int() with base 10: 'forty'" }],
@@ -44,7 +44,7 @@ const EX = {
     solution: 'for text in ["42", "4.2", "forty"]:\n    try:\n        print(int(text))\n    except ValueError as e:\n        print("Problem:", e)',
   },
   elsefinally: {
-    id: "elsefinally", kind: "type", title: "else and finally",
+    id: "elsefinally", kind: "type", typeLines: [1, 6, 8], title: "else and finally",
     task: <><code>else</code> runs only if the try succeeded; <code>finally</code> runs <strong>always</strong> — success, failure, even after a return. Predict both runs before you check.</>,
     show: 'raw = input("Seats: ")\ntry:\n    seats = int(raw)\nexcept ValueError:\n    print("Not a number")\nelse:\n    print("Booked", seats, "seats")\nfinally:\n    print("Counter closed")',
     tests: [{ inputs: ["3"], expect: "Seats: 3\nBooked 3 seats\nCounter closed" }, { inputs: ["three"], expect: "Seats: three\nNot a number\nCounter closed", hidden: true }],

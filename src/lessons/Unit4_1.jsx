@@ -174,7 +174,7 @@ const EX = {
     solution: 'print("My name is Priya")\nprint("I study CSE at SRET")',
   },
   textnum: {
-    id: "textnum", kind: "type", title: "Text vs calculation",
+    id: "textnum", kind: "type", typeLines: [2], title: "Text vs calculation",
     task: <>Type both lines and run. Predict the output <em>before</em> you press Run.</>,
     show: 'print("12 + 8")\nprint(12 + 8)',
     tests: [{ expect: "12 + 8\n20" }],
@@ -227,12 +227,12 @@ const EX = {
   ticket: {
     id: "ticket", kind: "make", title: "Print a cinema ticket",
     task: <>Recreate this ticket exactly. Two new tricks: <code>print()</code> with nothing inside prints an <strong>empty line</strong>, and the total must be <strong>calculated</strong> (3 seats × ₹150) using a comma, as in the cinema-bill exercise. Start with a comment.</>,
-    minLines: 10,
-    tests: [{ expect: "==========================\n     FOOTHOLD CINEMAS\n==========================\nMovie: Python Returns\nSeats: 3\nTotal: Rs 450\n\nEnjoy the show!" }],
+    minLines: 8,
+    tests: [{ expect: "FOOTHOLD CINEMAS\nMovie: Python Returns\nSeats: 3\nTotal: Rs 450\n\nEnjoy the show!" }],
     requires: [{ node: "BinOp", msg: "Calculate the total with 3 * 150." }, { text: "#", msg: "Start your program with a comment describing it." }],
     forbids: [{ text: "450", msg: "Let Python calculate 450." }],
-    hints: ["Count the spaces before FOOTHOLD CINEMAS — there are five.", 'The total line: print("Total: Rs", 3 * 150)', "The empty line before Enjoy the show! is just print()."],
-    solution: '# My cinema ticket\nprint("==========================")\nprint("     FOOTHOLD CINEMAS")\nprint("==========================")\nprint("Movie: Python Returns")\nprint("Seats: 3")\nprint("Total: Rs", 3 * 150)\nprint()\nprint("Enjoy the show!")',
+    hints: ["One print( ) per line of the ticket, top to bottom.", 'The total line: print("Total: Rs", 3 * 150)', "The empty line before Enjoy the show! is just print()."],
+    solution: '# My cinema ticket\nprint("FOOTHOLD CINEMAS")\nprint("Movie: Python Returns")\nprint("Seats: 3")\nprint("Total: Rs", 3 * 150)\nprint()\nprint("Enjoy the show!")',
   },
 };
 

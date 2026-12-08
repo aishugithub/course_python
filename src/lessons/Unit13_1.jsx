@@ -50,7 +50,7 @@ const bestCat = (csv) => { const rows = parse(csv); const c = groupBy(rows, "Cat
 
 const EX = {
   line: {
-    ...PLT, id: "line", kind: "type", title: "Your first chart",
+    ...PLT, id: "line", kind: "type", typeLines: [1, 6, 10], title: "Your first chart",
     task: <>Every matplotlib chart follows one recipe: <strong>data → plot → label → show</strong>. <code>plt.plot(x, y)</code> draws a line; <code>marker="o"</code> puts a dot on each point.</>,
     show: 'import matplotlib.pyplot as plt\n\ndays = ["Mon", "Tue", "Wed", "Thu", "Fri"]\nsteps = [4200, 6800, 5100, 9000, 7300]\n\nplt.plot(days, steps, marker="o")\nplt.title("Steps this week")\nplt.xlabel("Day")\nplt.ylabel("Steps")\nplt.show()',
     tests: [{ post: FIG() + title("Steps this week") + labels("Day", "Steps") + `assert len(_ax.get_lines()) == 1, "Draw one line with plt.plot."\nassert list(_ax.get_lines()[0].get_ydata()) == [4200, 6800, 5100, 9000, 7300], "Plot the steps list as y."\n` }],
@@ -82,7 +82,7 @@ const EX = {
     solution: 'import matplotlib.pyplot as plt\n\nactivities = ["Sleep", "Class", "Study", "Phone", "Other"]\nhours = [8, 6, 3, 4, 3]\n\nplt.pie(hours, labels=activities, autopct="%1.0f%%")\nplt.title("My day")\nplt.show()',
   },
   legend: {
-    ...PLT, id: "legend", kind: "type", title: "Two lines and a legend",
+    ...PLT, id: "legend", kind: "type", typeLines: [7, 8, 10], title: "Two lines and a legend",
     task: <>Call <code>plt.plot</code> twice to draw two lines on the same axes. Give each a <code>label=</code>, and <code>plt.legend()</code> shows which is which.</>,
     show: 'import matplotlib.pyplot as plt\n\nmonths = ["Jan", "Feb", "Mar", "Apr", "May"]\nlast_year = [120, 135, 150, 140, 160]\nthis_year = [130, 150, 170, 175, 190]\n\nplt.plot(months, last_year, marker="o", label="2025")\nplt.plot(months, this_year, marker="o", label="2026")\nplt.title("Sales: this year vs last")\nplt.legend()\nplt.show()',
     tests: [{ post: FIG() + title("Sales: this year vs last") + `assert len(_ax.get_lines()) == 2, "Draw two lines."\nassert _ax.get_legend() is not None, "Call plt.legend()."\nassert [t.get_text() for t in _ax.get_legend().get_texts()] == ["2025", "2026"], "Label the lines 2025 and 2026."\n` }],

@@ -16,7 +16,7 @@ const tolls = (lines) => {
 
 const EX = {
   inherit: {
-    id: "inherit", kind: "type", title: "Children inherit everything",
+    id: "inherit", kind: "type", typeLines: [9, 13, 14], title: "Children inherit everything",
     task: <><code>class Student(Person):</code> means a Student <em>is a</em> Person: it gets Person's <code>__init__</code> and methods for free, and can add its own.</>,
     show: 'class Person:\n    def __init__(self, name, email):\n        self.name = name\n        self.email = email\n\n    def describe(self):\n        return f"{self.name} <{self.email}>"\n\nclass Student(Person):\n    def study(self):\n        return f"{self.name} is studying"\n\ns = Student("Priya", "priya@sret.in")\nprint(s.describe())\nprint(s.study())\nprint(isinstance(s, Person), isinstance(s, Student))',
     minLines: 17,

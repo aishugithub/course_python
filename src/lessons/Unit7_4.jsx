@@ -43,7 +43,7 @@ const merit = (nl, ml) => {
 };
 const EX = {
   basics: {
-    id: "basics", kind: "type", title: "Making tuples",
+    id: "basics", kind: "type", typeLines: [1, 3, 4], title: "Making tuples",
     task: <>Round brackets, commas between items. A tuple with <strong>one</strong> item needs a trailing comma — brackets alone are just maths brackets.</>,
     show: "dob = (14, 11, 2006)\nprint(dob[0], dob[-1], len(dob))\none = (5,)\nnot_tuple = (5)\nprint(type(one))\nprint(type(not_tuple))\nprint(dob.count(11), dob.index(2006))",
     minLines: 8,
@@ -60,7 +60,7 @@ const EX = {
     solution: "dob = (14, 11, 2006)\ndob = (dob[0], dob[1], 2007)\nprint(dob)",
   },
   unpack: {
-    id: "unpack", kind: "type", title: "Packing and unpacking",
+    id: "unpack", kind: "type", typeLines: [2, 3, 6], title: "Packing and unpacking",
     task: <>Commas pack values into a tuple; names on the left of <code>=</code> unpack it, one name per item. The last two lines are Python's famous one-line swap.</>,
     show: 'student = ("Priya", "22CS1042", 8.7)\nname, roll, cgpa = student\nprint(name)\nprint(f"{roll}: {cgpa}")\na, b = 1, 2\na, b = b, a\nprint(a, b)',
     tests: [{ expect: "Priya\n22CS1042: 8.7\n2 1" }],
@@ -93,7 +93,7 @@ const EX = {
     solution: 'total = int(input("Minutes: "))\nhours, mins = divmod(total, 60)\nprint(hours, "hours", mins, "minutes")',
   },
   records: {
-    id: "records", kind: "type", title: "A list of tuples",
+    id: "records", kind: "type", typeLines: [3, 4], title: "A list of tuples",
     task: <>The classic shape for a table of records: a <strong>list</strong> (it can grow) of <strong>tuples</strong> (each record is fixed). Unpack right in the for line.</>,
     show: 'students = [("Priya", 87), ("Arun", 72), ("Meena", 95)]\nstudents.append(("Ravi", 64))\nfor name, mark in students:\n    print(f"{name}: {mark}")',
     tests: [{ expect: "Priya: 87\nArun: 72\nMeena: 95\nRavi: 64" }],

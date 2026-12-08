@@ -17,7 +17,7 @@ const cart = (lines) => {
 
 const EX = {
   method: {
-    id: "method", kind: "type", title: "An object that can do things",
+    id: "method", kind: "type", typeLines: [6, 12, 15], title: "An object that can do things",
     task: <>A method is a function inside a class. It gets the object as <code>self</code>, so it can use the object's own data. Call it with a dot: <code>s.grade()</code>.</>,
     show: 'class Student:\n    def __init__(self, name, mark):\n        self.name = name\n        self.mark = mark\n\n    def grade(self):\n        if self.mark >= 75:\n            return "B or better"\n        return "below B"\n\n    def passed(self):\n        return self.mark >= 40\n\ns = Student("Priya", 87)\nprint(s.grade(), s.passed())\nt = Student("Arun", 35)\nprint(t.grade(), t.passed())',
     minLines: 18,

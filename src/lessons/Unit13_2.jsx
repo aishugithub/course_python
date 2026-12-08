@@ -67,7 +67,7 @@ const linkCheck = (csv) => { const b = link(csv).best; return FIG + `assert _ax.
 
 const EX = {
   barplot: {
-    ...SNS, id: "barplot", kind: "type", title: "One line, one statistical chart",
+    ...SNS, id: "barplot", kind: "type", typeLines: [2, 7, 9], title: "One line, one statistical chart",
     task: <>seaborn works directly with DataFrames: name the <code>data</code>, the <code>x</code> column and the <code>y</code> column. <code>sns.barplot</code> works out each group's <strong>mean</strong> by itself, and the black line on each bar shows how uncertain that mean is.</>,
     show: 'import pandas as pd\nimport seaborn as sns\nimport matplotlib.pyplot as plt\n\nsns.set_theme()\ndf = pd.read_csv("study.csv")\nsns.barplot(data=df, x="Dept", y="Score")\nplt.title("Average score by department")\nplt.show()',
     tests: [{ setup: csvFile("study.csv", STUDY), post: barCheck(STUDY) }],
