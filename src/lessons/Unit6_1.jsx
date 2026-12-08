@@ -82,7 +82,7 @@ function Trace() {
 const nums = (a, b, step = 1) => { const r = []; for (let i = a; step > 0 ? i <= b : i >= b; i += step) r.push(i); return r; };
 const EX = {
   count5: {
-    id: "count5", kind: "type", title: "Your first loop",
+    id: "count5", kind: "type", typeLines: [2, 4, 5], title: "Your first loop",
     task: <>Type it. Watch the indentation: both lines of the body are indented.</>,
     show: "count = 1\nwhile count <= 5:\n    print(count)\n    count += 1\nprint(\"Done\")",
     tests: [{ expect: "1\n2\n3\n4\n5\nDone" }],

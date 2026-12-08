@@ -1,3 +1,8 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 body { background: #F1EEE6; color: #16294A; font-family: system-ui, sans-serif; }
 input, button { font-family: inherit; }
+
+/* Code fonts like Cascadia Code join ==, !=, <=, >=, -> into one symbol (≡, ≠, ≤, ≥, →).
+   Students must see the exact keys to type, so ligatures are off in every code pane:
+   pre/code/textarea/kbd and any element whose inline font is a monospace stack. */
+pre, code, textarea, kbd, samp, [style*="monospace"] { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }

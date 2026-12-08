@@ -51,7 +51,7 @@ function DefTrace() {
 const LINE = "=".repeat(30);
 const EX = {
   first: {
-    id: "first", kind: "type", title: "Define, then call",
+    id: "first", kind: "type", typeLines: [1, 2, 5], title: "Define, then call",
     task: <><code>def name():</code> plus an indented body defines a function. Writing <code>name()</code> calls it.</>,
     show: 'def welcome():\n    print("Welcome to Foothold!")\n    print("Let\'s write some Python.")\n\nwelcome()\nwelcome()',
     tests: [{ expect: "Welcome to Foothold!\nLet's write some Python.\nWelcome to Foothold!\nLet's write some Python." }],
@@ -60,7 +60,7 @@ const EX = {
     solution: 'def welcome():\n    print("Welcome to Foothold!")\n    print("Let\'s write some Python.")\n\nwelcome()\nwelcome()',
   },
   order: {
-    id: "order", kind: "type", title: "Predict the order",
+    id: "order", kind: "type", typeLines: [1, 6, 8], title: "Predict the order",
     task: <>The program from the stepper. Before running: which line prints first?</>,
     show: 'def cheer():\n    print("Go, team!")\n    print("Score!")\n\nprint("Match starts")\ncheer()\ncheer()\nprint("Full time")',
     tests: [{ expect: "Match starts\nGo, team!\nScore!\nGo, team!\nScore!\nFull time" }],

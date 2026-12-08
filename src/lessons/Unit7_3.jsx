@@ -57,7 +57,7 @@ const report = (line) => {
 };
 const EX = {
   builtins: {
-    id: "builtins", kind: "type", title: "The list toolbox",
+    id: "builtins", kind: "type", typeLines: [2, 3, 5], title: "The list toolbox",
     task: <>Predict every line. Lines 3 and 4 show the difference between <code>sorted()</code> and <code>.sort()</code>.</>,
     show: "marks = [72, 85, 64, 90, 58]\nprint(sum(marks), min(marks), max(marks), len(marks))\nprint(sorted(marks))\nprint(marks)\nmarks.sort(reverse=True)\nprint(marks)",
     tests: [{ expect: "369 58 90 5\n[58, 64, 72, 85, 90]\n[72, 85, 64, 90, 58]\n[90, 85, 72, 64, 58]" }],
@@ -86,7 +86,7 @@ const EX = {
     solution: 'marks = []\nfor i in range(5):\n    marks.append(int(input("Mark: ")))\nbest = marks[0]\npos = 0\nfor i in range(1, len(marks)):\n    if marks[i] > best:\n        best = marks[i]\n        pos = i\nprint(f"Highest: {best} (student {pos + 1})")',
   },
   splitjoin: {
-    id: "splitjoin", kind: "type", title: "split() and join()",
+    id: "splitjoin", kind: "type", typeLines: [2, 5, 8], title: "split() and join()",
     task: <><code>split()</code> cuts text into a list of words (at spaces, or at any separator you give). <code>join()</code> glues a list of strings back into one. Remember: split gives <strong>strings</strong> — convert before maths.</>,
     show: 'line = "72 85 64 90"\nparts = line.split()\nprint(parts)\nmarks = []\nfor p in parts:\n    marks.append(int(p))\nprint(sum(marks))\nprint("-".join(parts))\nprint("Priya,Arun,Meena".split(","))',
     minLines: 10,

@@ -91,7 +91,7 @@ const temps = (line) => {
 };
 const EX = {
   mystery: {
-    id: "mystery", kind: "type", title: "The mystery",
+    id: "mystery", kind: "type", typeLines: [1, 4, 8], title: "The mystery",
     task: <>Predict the last line before running. Then step through the two rooms above.</>,
     show: 'x = 10\n\ndef change():\n    x = 99\n    print("inside:", x)\n\nchange()\nprint("outside:", x)',
     tests: [{ expect: "inside: 99\noutside: 10" }],
@@ -108,7 +108,7 @@ const EX = {
     solution: 'def make_code():\n    code = "FH" + "2026"\n    return code\n\ncode = make_code()\nprint(code)',
   },
   readglobal: {
-    id: "readglobal", kind: "type", title: "Reading a global is fine",
+    id: "readglobal", kind: "type", typeLines: [1, 4], title: "Reading a global is fine",
     task: <>A function can <em>read</em> a global variable. (It's only <em>assigning</em> that makes a new local.)</>,
     show: 'GST_RATE = 0.18\n\ndef with_gst(amount):\n    return amount + amount * GST_RATE\n\nprint(with_gst(100))\nprint(with_gst(250))',
     tests: [{ expect: "118.0\n295.0" }],
@@ -125,7 +125,7 @@ const EX = {
     solution: 'count = 0\n\ndef add_visitor(count):\n    return count + 1\n\ncount = add_visitor(count)\ncount = add_visitor(count)\nprint("Visitors:", count)',
   },
   mutate: {
-    id: "mutate", kind: "type", title: "But lists passed in can change",
+    id: "mutate", kind: "type", typeLines: [2, 5, 7], title: "But lists passed in can change",
     task: <>Remember aliasing (Unit 7.2)? The parameter is a second name tag on the <strong>same</strong> list. Changing the list inside the function changes it for the caller too. Predict, then run.</>,
     show: 'def add_mark(marks, m):\n    marks.append(m)\n\ndef reset(marks):\n    marks = []\n\nclass_marks = [70, 80]\nadd_mark(class_marks, 90)\nreset(class_marks)\nprint(class_marks)',
     tests: [{ expect: "[70, 80, 90]" }],
@@ -133,7 +133,7 @@ const EX = {
     solution: 'def add_mark(marks, m):\n    marks.append(m)\n\ndef reset(marks):\n    marks = []\n\nclass_marks = [70, 80]\nadd_mark(class_marks, 90)\nreset(class_marks)\nprint(class_marks)',
   },
   stack: {
-    id: "stack", kind: "type", title: "Watch the stack",
+    id: "stack", kind: "type", typeLines: [3, 9, 13], title: "Watch the stack",
     task: <>The prints show the order frames are pushed and popped. Predict all six lines first.</>,
     show: 'def add_gst(amount):\n    print("  start add_gst")\n    gst = amount * 0.18\n    print("  end add_gst")\n    return gst\n\ndef total_bill(amount):\n    print("start total_bill")\n    total = amount + add_gst(amount)\n    print("end total_bill")\n    return total\n\nprint(total_bill(1000))',
     minLines: 14,

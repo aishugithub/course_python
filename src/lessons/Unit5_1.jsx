@@ -86,7 +86,7 @@ function Truthiness() {
 // ── Exercise specs ──
 const EX = {
   compare: {
-    id: "compare", kind: "type", title: "Six questions with yes/no answers",
+    id: "compare", kind: "type", typeLines: [1, 3, 4], title: "Six questions with yes/no answers",
     task: <>Predict each line, then type and run.</>,
     show: "marks = 72\nprint(marks >= 40)\nprint(marks == 100)\nprint(marks != 0)\nprint(marks < 50)\nprint(type(marks > 50))",
     tests: [{ expect: "True\nFalse\nTrue\nFalse\n<class 'bool'>" }],
@@ -118,7 +118,7 @@ const EX = {
     solution: 'age = int(input("Age: "))\ncan_vote = age >= 18\nprint("Can vote:", can_vote)',
   },
   text: {
-    id: "text", kind: "type", title: "Comparing text",
+    id: "text", kind: "type", typeLines: [2, 5], title: "Comparing text",
     task: <>Text is compared character by character, using each character's code. Capitals come before small letters, and digits before both. Predict, then run — the last line connects straight back to input() in Unit 4.3.</>,
     show: 'print("cat" == "cat")\nprint("Cat" == "cat")\nprint("apple" < "banana")\nprint("Zebra" < "apple")\nprint("10" < "9")',
     tests: [{ expect: "True\nFalse\nTrue\nTrue\nTrue" }],
@@ -138,7 +138,7 @@ const EX = {
     solution: 'secret = "python123"\ntyped = input("Password: ")\nprint("Correct:", typed == secret)',
   },
   truthy: {
-    id: "truthy", kind: "type", title: "bool() on any value",
+    id: "truthy", kind: "type", typeLines: [1, 3, 6], title: "bool() on any value",
     task: <><code>bool( )</code> converts any value to True or False — the same test Python uses when you put a value after <code>if</code> in the next unit.</>,
     show: 'print(bool(0))\nprint(bool(-5))\nprint(bool(""))\nprint(bool("0"))\nprint(bool(" "))\nprint(bool(None))',
     tests: [{ expect: "False\nTrue\nFalse\nTrue\nTrue\nFalse" }],

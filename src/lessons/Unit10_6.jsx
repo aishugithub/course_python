@@ -22,7 +22,7 @@ const lib = (lines) => {
 
 const EX = {
   define: {
-    id: "define", kind: "type", title: "Your own exception type",
+    id: "define", kind: "type", typeLines: [1, 6, 12], title: "Your own exception type",
     task: <>An exception is a class. Inherit from <code>Exception</code> and you have a new error type with a name that explains your problem. <code>pass</code> is enough — the parent does the rest.</>,
     show: 'class InvalidMarkError(Exception):\n    pass\n\ndef set_mark(mark):\n    if not 0 <= mark <= 100:\n        raise InvalidMarkError(f"{mark} is not between 0 and 100")\n    return mark\n\nfor m in [87, 150]:\n    try:\n        print("Saved", set_mark(m))\n    except InvalidMarkError as e:\n        print("Rejected:", e)',
     minLines: 14,

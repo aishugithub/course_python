@@ -54,7 +54,7 @@ const EX = {
     solution: '# 1. lowercase both words\n# 2. count the letters of each into its own dict\n# 3. equal dicts means anagrams\na = input("First: ").lower()\nb = input("Second: ").lower()\nca = {}\nfor ch in a:\n    ca[ch] = ca.get(ch, 0) + 1\ncb = {}\nfor ch in b:\n    cb[ch] = cb.get(ch, 0) + 1\nprint(f"Anagrams: {ca == cb}")',
   },
   ordchr: {
-    id: "ordchr", kind: "type", title: "Characters are numbers inside",
+    id: "ordchr", kind: "type", typeLines: [1, 2, 4], title: "Characters are numbers inside",
     task: <>Every character has a code number. <code>ord(ch)</code> gives the number; <code>chr(n)</code> turns a number back into a character. Letters are consecutive: a is 97, b is 98…</>,
     show: 'print(ord("a"), ord("b"), ord("z"))\nprint(ord("A"), chr(66))\nshift = (ord("y") - ord("a") + 3) % 26\nprint(chr(ord("a") + shift))',
     tests: [{ expect: "97 98 122\n65 B\nb" }],

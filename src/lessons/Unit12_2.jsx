@@ -101,7 +101,7 @@ function SplitApplyCombine() {
 
 const EX = {
   revenue: {
-    ...PD, id: "revenue", kind: "type", title: "A computed column",
+    ...PD, id: "revenue", kind: "type", typeLines: [3, 4, 6], title: "A computed column",
     task: <>A shop exported its sales as <code>sales.csv</code> (one row per order). Revenue isn't in the file — compute it for every row at once.</>,
     show: 'import pandas as pd\n\ndf = pd.read_csv("sales.csv")\ndf["Revenue"] = df["Qty"] * df["Price"]\nprint(df.head())\nprint(f"Orders: {len(df)}")\nprint(f"Total revenue: {df[\'Revenue\'].sum()}")',
     tests: [{ setup: csvFile("sales.csv", SALES), expect: OUT.revenue }],
@@ -110,7 +110,7 @@ const EX = {
     solution: 'import pandas as pd\n\ndf = pd.read_csv("sales.csv")\ndf["Revenue"] = df["Qty"] * df["Price"]\nprint(df.head())\nprint(f"Orders: {len(df)}")\nprint(f"Total revenue: {df[\'Revenue\'].sum()}")',
   },
   groupby: {
-    ...PD, id: "groupby", kind: "type", title: "groupby and value_counts",
+    ...PD, id: "groupby", kind: "type", typeLines: [5, 7, 8], title: "groupby and value_counts",
     task: <><code>df.groupby("Category")["Revenue"].sum()</code> reads: split the rows by Category, take Revenue, sum each group. <code>value_counts()</code> counts how often each value appears — most common first.</>,
     show: 'import pandas as pd\n\ndf = pd.read_csv("sales.csv")\ndf["Revenue"] = df["Qty"] * df["Price"]\nby_cat = df.groupby("Category")["Revenue"].sum()\nprint(by_cat)\nprint(by_cat.sort_values())\nprint(df["Item"].value_counts())',
     tests: [{ setup: csvFile("sales.csv", SALES), expect: OUT.groupby }],

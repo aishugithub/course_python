@@ -33,7 +33,7 @@ function Drift() {
 
 const EX = {
   first: {
-    id: "first", kind: "type", title: "A class and two objects",
+    id: "first", kind: "type", typeLines: [1, 4, 5], title: "A class and two objects",
     task: <><code>class Student:</code> defines a new type — a blueprint. <code>Student()</code> builds one object from it. <code>s1.name = …</code> gives that object an attribute (its own variable).</>,
     show: 'class Student:\n    pass\n\ns1 = Student()\ns1.name = "Priya"\ns1.mark = 87\ns2 = Student()\ns2.name = "Arun"\ns2.mark = 62\nprint(s1.name, s1.mark)\nprint(s2.name, s2.mark)\nprint(type(s1))',
     minLines: 12,
@@ -54,7 +54,7 @@ const EX = {
     solution: 'class Book:\n    pass\n\nbooks = []\nn = int(input("Books: "))\nfor i in range(n):\n    b = Book()\n    b.title = input("Title: ")\n    b.pages = int(input("Pages: "))\n    books.append(b)\ntotal = 0\nfor b in books:\n    print(f"{b.title} ({b.pages} pages)")\n    total += b.pages\nprint(f"Total pages: {total}")',
   },
   alias: {
-    id: "alias", kind: "type", title: "Two names, one object",
+    id: "alias", kind: "type", typeLines: [1, 6, 8], title: "Two names, one object",
     task: <>Objects follow the name-tag rules of Unit 4.2 and 7.2: <code>b = a</code> doesn't copy an object, it adds a second tag. Predict before running.</>,
     show: 'class Student:\n    pass\n\na = Student()\na.name = "Priya"\nb = a\nb.name = "Arun"\nc = Student()\nc.name = "Meena"\nprint(a.name, b.name, c.name)',
     tests: [{ expect: "Arun Arun Meena" }],

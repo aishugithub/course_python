@@ -5,7 +5,8 @@
 // build the typing habit.
 
 import { useRef, useState } from "react";
-import { T, CODE_FONT } from "./theme.js";
+import { T, CODE_FONT, tint } from "./theme.js";
+import { GAP_RE } from "./typeLines.js";
 
 const KW = new Set("False None True and as assert break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield".split(" "));
 const BI = new Set("print input int float str len range type list dict tuple set max min sum abs round sorted bool open enumerate zip".split(" "));
@@ -17,7 +18,8 @@ function highlight(code) {
   while ((m = re.exec(code))) {
     const [t, com, str, num, word] = m;
     let color = T.text, style = {};
-    if (com) { color = T.com; style.fontStyle = "italic"; }
+    if (com && com.startsWith("# ✎")) { color = T.bronze; style.background = tint(T.amber, "2E"); }
+    else if (com) { color = T.com; style.fontStyle = "italic"; }
     else if (str) color = T.str;
     else if (num) color = T.num;
     else if (word && KW.has(word)) { color = T.kw; style.fontWeight = 600; }
@@ -41,9 +43,44 @@ export default function CodeEditor({ value, onChange, onRun, allowPaste = false,
     requestAnimationFrame(() => { if (ta.current) { ta.current.selectionStart = selStart; ta.current.selectionEnd = selEnd; } });
   };
 
+  // Text that lands inside a ✎ placeholder without a keydown (phone keyboards,
+  // autocorrect, IME) pushes the placeholder words out; the caret goes to the line end.
+  const onInput = (e) => {
+    const v = e.target.value, caret = e.target.selectionStart;
+    const rows = v.split("\n"), old = value.split("\n");
+    const row = v.slice(0, caret).split("\n").length - 1;
+    const was = old[row], now = rows[row];
+    // Same number of lines, and the edited line was an untouched placeholder:
+    // keep only what was inserted, at the placeholder's indentation.
+    if (rows.length === old.length && was !== now && was !== undefined && GAP_RE.test(was)) {
+      let p = 0;
+      while (p < was.length && p < now.length && was[p] === now[p]) p++;
+      let q = 0;
+      while (q < was.length - p && q < now.length - p && was[was.length - 1 - q] === now[now.length - 1 - q]) q++;
+      const ins = was.match(GAP_RE)[1] + now.slice(p, now.length - q);
+      rows[row] = ins;
+      edit(rows.join("\n"), rows.slice(0, row).join("\n").length + (row ? 1 : 0) + ins.length);
+      return;
+    }
+    onChange(v);
+  };
+
   const onKeyDown = (e) => {
     const el = e.target, s = el.selectionStart, en = el.selectionEnd;
     if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); onRun?.(); return; }
+    // A ✎ placeholder line (half-filled TYPE IT): the first key typed on it replaces it.
+    if (s === en && !e.ctrlKey && !e.metaKey && !e.altKey && (e.key.length === 1 || e.key === "Backspace" || e.key === "Delete")) {
+      const ls = value.lastIndexOf("\n", s - 1) + 1;
+      const nl = value.indexOf("\n", s);
+      const le = nl < 0 ? value.length : nl;
+      const g = value.slice(ls, le).match(GAP_RE);
+      if (g) {
+        e.preventDefault();
+        const ins = g[1] + (e.key.length === 1 ? e.key : "");
+        edit(value.slice(0, ls) + ins + value.slice(le), ls + ins.length);
+        return;
+      }
+    }
     if (e.key === "Tab") {
       e.preventDefault();
       const ls = value.lastIndexOf("\n", s - 1) + 1;
@@ -94,6 +131,7 @@ export default function CodeEditor({ value, onChange, onRun, allowPaste = false,
   const box = {
     margin: 0, padding: "10px 12px", fontFamily: CODE_FONT, fontSize: 14.5, lineHeight: `${LINE_H}px`,
     whiteSpace: "pre", overflow: "auto", tabSize: 4, border: "none", letterSpacing: 0,
+    fontVariantLigatures: "none", fontFeatureSettings: '"liga" 0, "calt" 0',
   };
   const height = Math.min(lines, 22) * LINE_H + 20;
 
@@ -114,7 +152,7 @@ export default function CodeEditor({ value, onChange, onRun, allowPaste = false,
           </pre>
           <textarea
             ref={ta} value={value} readOnly={readOnly}
-            onChange={(e) => onChange(e.target.value)} onKeyDown={readOnly ? undefined : onKeyDown}
+            onChange={readOnly ? undefined : onInput} onKeyDown={readOnly ? undefined : onKeyDown}
             onScroll={sync} onPaste={block} onDrop={block}
             spellCheck={false} autoCorrect="off" autoCapitalize="off" autoComplete="off" data-gramm="false"
             aria-label="Python code editor"

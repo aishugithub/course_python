@@ -83,7 +83,7 @@ function GradeFlow() {
 // ── Exercise specs ──
 const EX = {
   evenodd: {
-    id: "evenodd", kind: "type", title: "Even or odd",
+    id: "evenodd", kind: "type", typeLines: [1, 2, 4], title: "Even or odd",
     task: <>Your first branching program. Type it carefully: the colons, and 4 spaces before each print (press Tab).</>,
     show: 'number = int(input("Number: "))\nif number % 2 == 0:\n    print("Even")\nelse:\n    print("Odd")',
     tests: [{ inputs: ["7"], expect: "Number: 7\nOdd" }, { inputs: ["10"], expect: "Number: 10\nEven", hidden: true }, { inputs: ["0"], expect: "Number: 0\nEven", hidden: true }],

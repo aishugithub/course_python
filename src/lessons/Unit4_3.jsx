@@ -104,7 +104,7 @@ function Converters() {
 // ── Exercise specs ──
 const EX = {
   hello: {
-    id: "hello", kind: "type", title: "Ask, then answer",
+    id: "hello", kind: "type", typeLines: [1], title: "Ask, then answer",
     task: <>Type it and run. The test types <strong>Priya</strong> for you; the expected output shows the question, the typed answer, and your program's reply — exactly what a real terminal shows.</>,
     show: 'name = input("What\'s your name? ")\nprint("Hello,", name)',
     tests: [{ inputs: ["Priya"], expect: "What's your name? Priya\nHello, Priya" }, { inputs: ["Arun"], expect: "What's your name? Arun\nHello, Arun", hidden: true }],
@@ -142,7 +142,7 @@ const EX = {
     solution: 'a = int(input("First mark: "))\nb = int(input("Second mark: "))\nprint("Total:", a + b)',
   },
   convert: {
-    id: "convert", kind: "type", title: "Four conversions",
+    id: "convert", kind: "type", typeLines: [1, 4], title: "Four conversions",
     task: <>Predict all four lines, then type and run. Line 3 surprises most people.</>,
     show: 'print(int("25") + 5)\nprint(float("2.5") * 2)\nprint(int(3.9))\nprint(str(25) + "5")',
     tests: [{ expect: "30\n5.0\n3\n255" }],

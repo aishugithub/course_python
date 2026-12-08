@@ -22,7 +22,7 @@ const payroll = (lines) => {
 
 const EX = {
   shapes: {
-    id: "shapes", kind: "type", title: "One loop, many shapes",
+    id: "shapes", kind: "type", typeLines: [4, 10, 15], title: "One loop, many shapes",
     task: <>Each class has its own <code>area()</code>. The loop doesn't know or care which kind of shape it has — it just calls <code>s.area()</code>, and each object answers its own way. That's <strong>polymorphism</strong> (“many forms”).</>,
     show: 'class Circle:\n    def __init__(self, r):\n        self.r = r\n    def area(self):\n        return round(3.14159 * self.r ** 2, 2)\n\nclass Square:\n    def __init__(self, side):\n        self.side = side\n    def area(self):\n        return self.side ** 2\n\nshapes = [Circle(1), Square(3), Circle(2)]\nfor s in shapes:\n    print(type(s).__name__, s.area())',
     minLines: 16,
@@ -32,7 +32,7 @@ const EX = {
     solution: 'class Circle:\n    def __init__(self, r):\n        self.r = r\n    def area(self):\n        return round(3.14159 * self.r ** 2, 2)\n\nclass Square:\n    def __init__(self, side):\n        self.side = side\n    def area(self):\n        return self.side ** 2\n\nshapes = [Circle(1), Square(3), Circle(2)]\nfor s in shapes:\n    print(type(s).__name__, s.area())',
   },
   builtin: {
-    id: "builtin", kind: "type", title: "You've used polymorphism all along",
+    id: "builtin", kind: "type", typeLines: [2, 3], title: "You've used polymorphism all along",
     task: <><code>len</code> and <code>+</code> already behave differently depending on the type of value — the same idea, built in.</>,
     show: 'print(len("Priya"), len([1, 2, 3]), len({"a": 1}))\nprint(2 + 3, "ab" + "cd", [1] + [2])\nprint(3 * 2, "ha" * 3)',
     tests: [{ expect: "5 3 1\n5 abcd [1, 2]\n6 hahaha" }],

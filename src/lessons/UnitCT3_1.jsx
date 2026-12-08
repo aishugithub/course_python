@@ -42,7 +42,7 @@ function Stack() {
 
 const EX = {
   countdown: {
-    id: "countdown", kind: "type", title: "A function that calls itself",
+    id: "countdown", kind: "type", typeLines: [2, 4, 6], title: "A function that calls itself",
     task: <>Every recursive function has two parts: a <strong>base case</strong> that stops, and a <strong>recursive case</strong> that calls itself on a <em>smaller</em> problem.</>,
     show: 'def countdown(n):\n    if n == 0:\n        print("Lift off!")\n        return\n    print(n)\n    countdown(n - 1)\n\ncountdown(3)',
     tests: [{ expect: "3\n2\n1\nLift off!" }],

@@ -37,7 +37,7 @@ function CallFlow() {
 const share = (total, people, tip) => (total * (1 + tip / 100)) / people;
 const EX = {
   area: {
-    id: "area", kind: "type", title: "Data in, answer out",
+    id: "area", kind: "type", typeLines: [1, 2, 5], title: "Data in, answer out",
     task: <>A function with two parameters and a return value. The call is replaced by whatever the function returns, so it can be used anywhere a value can.</>,
     show: 'def area(length, width):\n    return length * width\n\nprint(area(5, 3))\nroom = area(4, 4)\nprint(room + area(2, 3))',
     tests: [{ expect: "15\n22" }],
@@ -82,7 +82,7 @@ const EX = {
     solution: 'def first_fail(marks):\n    for m in marks:\n        if m < 40:\n            return m\n    return None\n\nprint("First fail:", first_fail([72, 38, 25]))\nprint("First fail:", first_fail([72, 85]))',
   },
   defaults: {
-    id: "defaults", kind: "type", title: "Default values",
+    id: "defaults", kind: "type", typeLines: [1, 5], title: "Default values",
     task: <>A parameter can have a <strong>default</strong>, used when the call leaves it out. Parameters with defaults come last.</>,
     show: 'def greet(name, greeting="Hello"):\n    return f"{greeting}, {name}!"\n\nprint(greet("Priya"))\nprint(greet("Arun", "Vanakkam"))',
     tests: [{ expect: "Hello, Priya!\nVanakkam, Arun!" }],
@@ -107,7 +107,7 @@ const EX = {
     solution: 'def area(length, width):\n    return length * width\n\nprint("Area:", area(4, 3))',
   },
   docstring: {
-    id: "docstring", kind: "type", title: "Docstrings",
+    id: "docstring", kind: "type", typeLines: [2, 6], title: "Docstrings",
     task: <>A string right under the <code>def</code> line documents the function. Python stores it, and <code>help()</code> and code editors show it to anyone using your function.</>,
     show: 'def celsius(f):\n    """Convert Fahrenheit to Celsius, rounded to 1 decimal."""\n    return round((f - 32) * 5 / 9, 1)\n\nprint(celsius(98.6))\nprint(celsius.__doc__)',
     tests: [{ expect: "37.0\nConvert Fahrenheit to Celsius, rounded to 1 decimal." }],

@@ -83,7 +83,7 @@ function Precedence() {
 const BAR = "=".repeat(26);
 const EX = {
   ops: {
-    id: "ops", kind: "type", title: "All seven operators",
+    id: "ops", kind: "type", typeLines: [1, 7, 8, 9], title: "All seven operators",
     task: <>Type it and predict each line before running. Watch lines 4, 5 and 6.</>,
     show: "a = 17\nb = 5\nprint(a + b)\nprint(a - b)\nprint(a * b)\nprint(a / b)\nprint(a // b)\nprint(a % b)\nprint(a ** b)",
     minLines: 10,
@@ -128,7 +128,7 @@ const EX = {
   },
   banner: {
     id: "banner", kind: "modify", title: "Let * draw the line",
-    task: <>On text, <code>*</code> repeats: <code>"ab" * 3</code> is <code>"ababab"</code>. Your cinema ticket from Unit 4.1 typed 26 <code>=</code> signs by hand, twice. Replace both lines with <code>"=" * 26</code>.</>,
+    task: <>On text, <code>*</code> repeats: <code>"ab" * 3</code> is <code>"ababab"</code>. This ticket banner has 26 <code>=</code> signs typed by hand, twice: slow to type and easy to miscount. Replace both lines with <code>"=" * 26</code>.</>,
     starter: `print("${BAR}")\nprint("     FOOTHOLD CINEMAS")\nprint("${BAR}")`,
     tests: [{ expect: `${BAR}\n     FOOTHOLD CINEMAS\n${BAR}` }],
     forbids: [{ text: "=====", msg: "Don't type the = signs — let \"=\" * 26 make them." }],
@@ -136,7 +136,7 @@ const EX = {
     solution: 'print("=" * 26)\nprint("     FOOTHOLD CINEMAS")\nprint("=" * 26)',
   },
   rounding: {
-    id: "rounding", kind: "type", title: "round() and abs()",
+    id: "rounding", kind: "type", typeLines: [1, 4], title: "round() and abs()",
     task: <>Predict, type, run. Line 3 surprises almost everyone — read the note below after you run it.</>,
     show: "print(round(3.14159, 2))\nprint(round(7.6))\nprint(round(2.5))\nprint(abs(-12))\nprint(abs(4 - 10))",
     tests: [{ expect: "3.14\n8\n2\n12\n6" }],
@@ -155,7 +155,7 @@ const EX = {
     solution: 'a = float(input("Morning: "))\nb = float(input("Afternoon: "))\nprint("Difference:", round(abs(b - a), 1))',
   },
   mathmod: {
-    id: "mathmod", kind: "type", title: "Your first import",
+    id: "mathmod", kind: "type", typeLines: [1, 2], title: "Your first import",
     task: <>Python ships with extra toolboxes called <strong>modules</strong>. <code>import math</code> opens the maths toolbox; you then use its tools as <code>math.something</code>. Type it and run.</>,
     show: "import math\nprint(math.sqrt(144))\nprint(math.pi)\nprint(math.ceil(4.1))\nprint(math.floor(4.9))",
     tests: [{ expect: "12.0\n3.141592653589793\n5\n4" }],

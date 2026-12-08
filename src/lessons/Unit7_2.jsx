@@ -99,7 +99,7 @@ const seatsRun = (inputs) => {
 };
 const EX = {
   make: {
-    id: "make", kind: "type", title: "Your first list",
+    id: "make", kind: "type", typeLines: [1, 3], title: "Your first list",
     task: <>Square brackets, items separated by commas. Indexing and <code>len</code> work just as with strings.</>,
     show: "marks = [72, 85, 64, 90]\nprint(marks)\nprint(marks[0], marks[-1])\nprint(len(marks))\nprint(marks[1:3])",
     tests: [{ expect: "[72, 85, 64, 90]\n72 90\n4\n[85, 64]" }],
@@ -107,7 +107,7 @@ const EX = {
     solution: "marks = [72, 85, 64, 90]\nprint(marks)\nprint(marks[0], marks[-1])\nprint(len(marks))\nprint(marks[1:3])",
   },
   methods: {
-    id: "methods", kind: "type", title: "Changing a list",
+    id: "methods", kind: "type", typeLines: [2, 3, 5, 6], title: "Changing a list",
     task: <>Trace each line on paper first — the list changes after every line. The last line has a surprise.</>,
     show: 'marks = [72, 85, 64]\nmarks.append(90)\nmarks.insert(0, 55)\nmarks[2] = 88\nmarks.remove(64)\nlast = marks.pop()\nprint(marks)\nprint("Popped:", last)\nprint(85 in marks, marks.index(88), marks.count(72))',
     minLines: 10,
@@ -145,7 +145,7 @@ const EX = {
     solution: 'marks = [72, 85, 64, 90]\ntotal = 0\nabove = 0\nfor m in marks:\n    total += m\n    if m > 75:\n        above += 1\nprint(f"Average: {total / len(marks)}")\nprint(f"Above 75: {above}")',
   },
   alias: {
-    id: "alias", kind: "type", title: "Two tags, one list",
+    id: "alias", kind: "type", typeLines: [2, 4, 6], title: "Two tags, one list",
     task: <>The stepper above, as real code. Predict all three lines before running.</>,
     show: "a = [1, 2, 3]\nb = a\nb.append(4)\nc = a.copy()\nc.append(5)\nprint(a)\nprint(b)\nprint(c)",
     tests: [{ expect: "[1, 2, 3, 4]\n[1, 2, 3, 4]\n[1, 2, 3, 4, 5]" }],

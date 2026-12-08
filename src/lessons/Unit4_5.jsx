@@ -75,7 +75,7 @@ function FormatCodes() {
 const LINE = "=".repeat(25);
 const EX = {
   hi: {
-    id: "hi", kind: "type", title: "Your first f-string",
+    id: "hi", kind: "type", typeLines: [2, 3], title: "Your first f-string",
     task: <>The <code>f</code> goes <strong>before</strong> the opening quote. Values go inside <code>{"{ }"}</code>.</>,
     show: 'name = "Meena"\nage = 18\nprint(f"Hi {name}! Next year you will be {age + 1}.")',
     tests: [{ expect: "Hi Meena! Next year you will be 19." }],
@@ -107,7 +107,7 @@ const EX = {
     solution: 'a = int(input("a: "))\nb = int(input("b: "))\nprint(f"{a} x {b} = {a * b}")',
   },
   decimals: {
-    id: "decimals", kind: "type", title: "Decimal places",
+    id: "decimals", kind: "type", typeLines: [1, 2, 4], title: "Decimal places",
     task: <>Predict, type, run. Notice the last line: <code>:.2f</code> adds zeros too.</>,
     show: 'pi = 3.14159265\nprint(f"{pi:.2f}")\nprint(f"{pi:.4f}")\nprint(f"{10 / 3:.1f}")\nprint(f"Rs {450:.2f}")',
     tests: [{ expect: "3.14\n3.1416\n3.3\nRs 450.00" }],
@@ -154,13 +154,13 @@ const EX = {
     task: <>Ask <code>Item: </code>, <code>Qty: </code> (whole number) and <code>Price: </code> (decimal). Total = qty × price; GST is 5% of the total; To pay = total + GST. Print the receipt exactly — money always with 2 decimals, lines made with <code>"=" * 25</code>.</>,
     minLines: 14,
     tests: [
-      { inputs: ["Samosa", "4", "15"], expect: `Item: Samosa\nQty: 4\nPrice: 15\n${LINE}\n     FOOTHOLD CANTEEN\n${LINE}\nItem   : Samosa\nQty    : 4\nTotal  : Rs 60.00\nGST 5% : Rs 3.00\nTo pay : Rs 63.00\n${LINE}` },
-      { inputs: ["Masala Dosa", "2", "45.5"], expect: `Item: Masala Dosa\nQty: 2\nPrice: 45.5\n${LINE}\n     FOOTHOLD CANTEEN\n${LINE}\nItem   : Masala Dosa\nQty    : 2\nTotal  : Rs 91.00\nGST 5% : Rs 4.55\nTo pay : Rs 95.55\n${LINE}`, hidden: true },
+      { inputs: ["Samosa", "4", "15"], expect: `Item: Samosa\nQty: 4\nPrice: 15\n${LINE}\nFOOTHOLD CANTEEN\n${LINE}\nItem   : Samosa\nQty    : 4\nTotal  : Rs 60.00\nGST 5% : Rs 3.00\nTo pay : Rs 63.00\n${LINE}` },
+      { inputs: ["Masala Dosa", "2", "45.5"], expect: `Item: Masala Dosa\nQty: 2\nPrice: 45.5\n${LINE}\nFOOTHOLD CANTEEN\n${LINE}\nItem   : Masala Dosa\nQty    : 2\nTotal  : Rs 91.00\nGST 5% : Rs 4.55\nTo pay : Rs 95.55\n${LINE}`, hidden: true },
     ],
     requires: [{ node: "JoinedStr", min: 3, msg: "Use f-strings for the receipt lines." }, { text: ".2f", msg: "Money needs :.2f." }],
     forbids: [{ text: "=====", msg: "Draw the lines with \"=\" * 25." }],
     hints: ["Three inputs, three calculations: total, gst = total * 0.05, pay = total + gst.", 'print(f"Total  : Rs {total:.2f}")', "Count the spaces after Item, Qty, Total… so the colons line up."],
-    solution: 'item = input("Item: ")\nqty = int(input("Qty: "))\nprice = float(input("Price: "))\ntotal = qty * price\ngst = total * 0.05\npay = total + gst\nprint("=" * 25)\nprint("     FOOTHOLD CANTEEN")\nprint("=" * 25)\nprint(f"Item   : {item}")\nprint(f"Qty    : {qty}")\nprint(f"Total  : Rs {total:.2f}")\nprint(f"GST 5% : Rs {gst:.2f}")\nprint(f"To pay : Rs {pay:.2f}")\nprint("=" * 25)',
+    solution: 'item = input("Item: ")\nqty = int(input("Qty: "))\nprice = float(input("Price: "))\ntotal = qty * price\ngst = total * 0.05\npay = total + gst\nprint("=" * 25)\nprint("FOOTHOLD CANTEEN")\nprint("=" * 25)\nprint(f"Item   : {item}")\nprint(f"Qty    : {qty}")\nprint(f"Total  : Rs {total:.2f}")\nprint(f"GST 5% : Rs {gst:.2f}")\nprint(f"To pay : Rs {pay:.2f}")\nprint("=" * 25)',
   },
 };
 

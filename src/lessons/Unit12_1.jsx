@@ -31,7 +31,7 @@ const pdCalls = (...names) => names.map((n) => ({ call: n }));
 
 const EX = {
   series: {
-    ...PD, id: "series", kind: "type", title: "A Series: one labelled column",
+    ...PD, id: "series", kind: "type", typeLines: [1, 5, 7], title: "A Series: one labelled column",
     task: <>pandas is the most-used data tool in Python. Its simplest object is a <strong>Series</strong>: a list of values with a label (the <em>index</em>) on each one. Maths and comparisons work on the whole Series at once — no loop.</>,
     show: 'import pandas as pd\n\nmarks = pd.Series([82, 45, 67, 91], index=["Asha", "Ben", "Chen", "Dev"])\nprint(marks)\nprint(marks["Chen"])\nprint(marks.mean())\nprint(marks[marks >= 60])',
     tests: [{ expect: OUT.series }],
@@ -40,7 +40,7 @@ const EX = {
     solution: 'import pandas as pd\n\nmarks = pd.Series([82, 45, 67, 91], index=["Asha", "Ben", "Chen", "Dev"])\nprint(marks)\nprint(marks["Chen"])\nprint(marks.mean())\nprint(marks[marks >= 60])',
   },
   frame: {
-    ...PD, id: "frame", kind: "type", title: "A DataFrame: a whole table",
+    ...PD, id: "frame", kind: "type", typeLines: [1, 8, 10], title: "A DataFrame: a whole table",
     task: <>A <strong>DataFrame</strong> is a table: named columns (each one a Series) sharing one row index. Build one from a dictionary of lists — each key becomes a column.</>,
     show: 'import pandas as pd\n\ndata = {\n    "Name": ["Asha", "Ben", "Chen"],\n    "Dept": ["CSE", "ECE", "CSE"],\n    "Marks": [82, 45, 67],\n}\ndf = pd.DataFrame(data)\nprint(df)\nprint(df.shape)\nprint(list(df.columns))',
     tests: [{ expect: OUT.frame }],
@@ -66,7 +66,7 @@ const EX = {
     solution: 'import pandas as pd\n\ndf = pd.read_csv("marks.csv")\nm = df["Marks"]\nprint(f"Students: {m.count()}")\nprint(f"Average: {m.mean():.2f}")\nprint(f"Highest: {m.max()}")\nprint(f"Lowest: {m.min()}")',
   },
   select: {
-    ...PD, id: "select", kind: "type", title: "Pick columns, filter rows",
+    ...PD, id: "select", kind: "type", typeLines: [3, 4, 5], title: "Pick columns, filter rows",
     task: <>Two square-bracket moves. A <strong>list of names</strong> picks columns. A <strong>True/False Series</strong> picks rows (a <em>mask</em>). Combine masks with <code>&amp;</code> (and) and <code>|</code> (or) — each condition in brackets.</>,
     show: 'import pandas as pd\n\ndf = pd.read_csv("marks.csv")\nprint(df[["Name", "Marks"]])\nprint(df[df["Marks"] >= 60])\nprint(df[(df["Dept"] == "CSE") & (df["Marks"] > 70)])',
     tests: [{ setup: csvFile("marks.csv", MARKS), expect: OUT.select }],
