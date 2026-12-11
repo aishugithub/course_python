@@ -31,6 +31,13 @@ export function storeSession(student, keep = true) {
   write(keep ? localStorage : sessionStorage, SESSION_KEY, student);
 }
 
+// A new sign-in for the same learner (after a password change): kept where the
+// old one was, so "keep me signed in" stays as they chose.
+export function replaceSession(student) {
+  const keep = !read(sessionStorage, SESSION_KEY);
+  storeSession(student, keep);
+}
+
 export function clearSession() {
   drop(localStorage, SESSION_KEY);
   drop(sessionStorage, SESSION_KEY);
