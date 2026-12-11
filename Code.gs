@@ -40,12 +40,15 @@ const USE_POST = { success: false, code: 'OLD_PAGE', message: 'This page is out 
 function routeAction(body) {
   switch (body.action) {
     // Sign-in and sign-up arrive as a POST, so a password is never part of a web address.
-    case 'login':        return body.__post ? handleLogin(body) : USE_POST;
+    case 'login':        return body.__post ? withMustChange(handleLogin(body)) : USE_POST;   // Passwords.gs
     case 'register':     return body.__post ? handleRegister(body) : USE_POST;
     case 'saveProgress': return handleSaveProgress(body);
     case 'getProgress':  return handleGetProgress(body);
     case 'logEvent':     return handleLogEvent(body);
     case 'feedback':     return handleFeedback(body);
+    case 'requestReset':   return body.__post ? handleRequestReset(body) : USE_POST;   // Passwords.gs
+    case 'confirmReset':   return body.__post ? handleConfirmReset(body) : USE_POST;   // Passwords.gs
+    case 'changePassword': return body.__post ? handleChangePassword(body) : USE_POST;   // Passwords.gs
     case 'reportLoad':        return withSession(body, handleReportLoad);   // @adopters:strip-line
     case 'reportSave':        return withSession(body, handleReportSave);   // @adopters:strip-line
     case 'reportUploadImage': return withSession(body, handleReportUploadImage);   // @adopters:strip-line
@@ -159,8 +162,9 @@ function handleFeedback(body) {
 //   - A cell that is still plain text (older rows, or a password the
 //     teacher types in by hand to reset one) keeps working: it is checked
 //     as-is and replaced by its hash at that student's next sign-in.
-//   - To RESET a password: type the new one into the student's Password
-//     cell. It turns into a hash the first time they sign in with it.
+//   - To RESET a password: use the Sheet menu  Foothold → Reset a student's
+//     password  (Passwords.gs), or type the new one into the student's
+//     Password cell. A typed one turns into a hash at their next sign-in.
 // ------------------------------------------------------------
 const HASH_PREFIX = 'sha256$';
 const HASH_ROUNDS = 200;
@@ -321,7 +325,7 @@ function setupSheets() {
   let students = ss.getSheetByName('Students');
   if (!students) students = ss.insertSheet('Students');
   students.clearContents();
-  students.appendRow(['RollNo', 'Password', 'Name', 'Batch', 'Email']);
+  students.appendRow(['RollNo', 'Password', 'Name', 'Batch', 'Email', 'MustChange']);
   students.appendRow(['2024CS001', 'pass123', 'Sample Student', '2024-2028', 'student@example.com']);
   let progress = ss.getSheetByName('Progress');
   if (!progress) progress = ss.insertSheet('Progress');

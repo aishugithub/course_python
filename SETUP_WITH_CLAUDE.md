@@ -100,8 +100,10 @@ When they answer:
 4. The function list is in the toolbar (it may show `doGet` or `onOpen`). On the
    permission screen, explain in one line that "unsafe" only means Google has not
    reviewed this script; it is the script in their own Sheet. The permissions include
-   running weekly and connecting to an external service: that is the usage signal, which
-   sends three counts a week and never any student data. Success: the log shows
+   sending email as them: that is only for the 6-digit codes students ask for when they
+   forget their password. They also include running weekly and connecting to an external
+   service: that is the usage signal, which sends three counts a week and never any
+   student data. Success: the log shows
    "Execution completed" and the Sheet gains **Students** and **Progress** tabs. If it
    says "setupSheets stopped", the Sheet already has students, which means this was done
    before. That is fine.
@@ -141,6 +143,7 @@ When they answer:
 Remind them in two lines: keep the Sheet private (it holds student names); students
 register themselves on the site, or the teacher adds rows to the **Students** tab
 (`RollNo | Password | Name | Batch | Email`), and passwords turn into a scrambled form at
-first sign-in. Give **FH-4**, congratulate them, and point them to `TEACHERS_GUIDE.md`
+first sign-in. A student who forgets their password gets a code by email, or the teacher
+uses **Foothold → Reset a student's password** in the Sheet. Give **FH-4**, congratulate them, and point them to `TEACHERS_GUIDE.md`
 in their repository, and to **foothold.aishwarya@gmail.com** if they are stuck.
 <!-- setup-guide-end -->

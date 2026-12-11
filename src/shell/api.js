@@ -40,6 +40,14 @@ export const loginStudent = (rollNo, password) => post('login', { rollNo, passwo
 
 export const registerStudent = (email, password, name) => post('register', { username: email, password, name });
 
+// Passwords (Passwords.gs). requestReset always answers the same way, whether
+// or not the login exists. confirmReset / changePassword answer with a fresh
+// sign-in ({ student }); every other device is signed out.
+export const requestReset = (login) => post('requestReset', { login });
+export const confirmReset = (login, code, newPassword) => post('confirmReset', { login, code, newPassword });
+export const changePassword = (student, oldPassword, newPassword) =>
+  post('changePassword', { token: student.token, oldPassword, newPassword });
+
 // `student` is the object sign-in returned ({ rollNo, token, … }). rollNo is
 // still sent so a backend that has not been updated yet keeps working.
 export const saveProgress = (student, courseId, unitId) =>

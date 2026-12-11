@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, Suspense, lazy } from 'react';
 import Landing from './Landing.jsx';
-import Login from './Login.jsx';
+import Login, { ChangePassword } from './Login.jsx';
 import Dashboard from './Dashboard.jsx';
 import Certificate from './Certificate.jsx';
 import ActiveTimer from './ActiveTimer.jsx';
@@ -8,7 +8,7 @@ import Teachers, { TEACHERS_PAGE_ON, TEACHERS_HASH } from './Teachers.jsx';
 import LabCertificate from './LabCertificate.jsx';   // @adopters:strip-line
 import { fetchProgress, saveProgress, saveProgressMany, submitFeedback } from './api.js';
 import { getGuestProgress, saveGuestProgress, clearGuestProgress } from './guestProgress.js';
-import { loadSession, storeSession, clearSession, cachedProgress, cacheProgress, unsentUnits, addUnsent, clearUnsent } from './session.js';
+import { loadSession, storeSession, replaceSession, clearSession, cachedProgress, cacheProgress, unsentUnits, addUnsent, clearUnsent } from './session.js';
 import { logEvent } from './analytics.js';
 import { certificateStatus } from './completion.js';
 import { labCertificateStatus } from './labCompletion.js';   // @adopters:strip-line
@@ -197,6 +197,23 @@ export default function App() {
     setStudent(null);
     setCompletedUnits([]);
     setView('landing');
+  }
+
+  // A changed password comes back with a fresh sign-in (every other device was
+  // signed out). It replaces the stored one; mustChange is gone with it.
+  function handlePasswordChanged(studentData) {
+    replaceSession(studentData);
+    setStudent(studentData);
+    setView('dashboard');
+  }
+
+  // From the change-password screen: plain "Sign off", or an expired sign-in.
+  function handlePasswordSignOff(message) {
+    if (!message) { handleSignOff(); return; }
+    clearSession();
+    setStudent(null);
+    setNotice(message);
+    setView('login');
   }
 
   // Called by Login.jsx after either a successful sign-in OR a successful
@@ -433,6 +450,15 @@ export default function App() {
     return <Login onLogin={handleLoginSuccess} onBack={handleExploreGuest} notice={notice} />;
   }
 
+  // A teacher reset this password: nothing else opens until the learner chooses their own.
+  if (student && student.mustChange) {
+    return <ChangePassword student={student} forced onDone={handlePasswordChanged} onSignOff={handlePasswordSignOff} />;
+  }
+
+  if (view === 'changePassword' && student) {
+    return <ChangePassword student={student} onDone={handlePasswordChanged} onCancel={() => setView('dashboard')} onSignOff={handlePasswordSignOff} />;
+  }
+
   if (view === 'certificate') {
     return <Certificate student={student} onBack={() => setView('dashboard')} />;
   }
@@ -513,6 +539,7 @@ export default function App() {
       onSelectUnit={(unitId) => goTo(`#/unit/${unitId}`)}
       onRequestLogin={handleGoToLogin}
       onSignOff={handleSignOff}
+      onChangePassword={() => setView('changePassword')}
       certStatus={certificateStatus(completedUnits)}
       onOpenCertificate={handleOpenCertificate}
       labCertStatus={LAB_CERT_ON ? labCertificateStatus(completedUnits) : null /* @adopters:strip-line */}
