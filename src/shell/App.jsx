@@ -199,8 +199,7 @@ export default function App() {
     setView('landing');
   }
 
-  // A changed password comes back with a fresh sign-in (every other device was
-  // signed out). It replaces the stored one; mustChange is gone with it.
+  // After a password change: the stored sign-in no longer carries mustChange.
   function handlePasswordChanged(studentData) {
     replaceSession(studentData);
     setStudent(studentData);

@@ -41,8 +41,9 @@ export const loginStudent = (rollNo, password) => post('login', { rollNo, passwo
 export const registerStudent = (email, password, name) => post('register', { username: email, password, name });
 
 // Passwords (Passwords.gs). requestReset always answers the same way, whether
-// or not the login exists. confirmReset / changePassword answer with a fresh
-// sign-in ({ student }); every other device is signed out.
+// or not the login exists. confirmReset answers with a fresh sign-in
+// ({ student }) and signs out every device; changePassword keeps this sign-in
+// and signs out the others.
 export const requestReset = (login) => post('requestReset', { login });
 export const confirmReset = (login, code, newPassword) => post('confirmReset', { login, code, newPassword });
 export const changePassword = (student, oldPassword, newPassword) =>
