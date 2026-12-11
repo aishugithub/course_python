@@ -108,13 +108,17 @@ test('the reply never says whether an account exists', () => {
   assert.deepEqual(ghost, real);
   assert.deepEqual(noEmail, real);
   assert.equal(real.success, true);
-  assert.match(real.message, /ask your teacher/);
+  assert.match(real.message, /Ask your teacher/);
   assert.equal(w.mail.length, 1, 'only the real account with an email gets one');
   assert.equal(w.mail[0].to, 'priya@example.com', 'sent to the Email column');
   // Rate-limited and mail failures give the same answer too.
   assert.deepEqual(w.post({ action: 'requestReset', login: 'E0125001' }), real);
   w.tick(2 * MIN); w.failMail(true);
   assert.deepEqual(w.post({ action: 'requestReset', login: 'E0125001' }), real);
+  assert.equal(w.sheets.Resets.rows.length, 2, 'a failed email leaves no row');
+  w.failMail(false);
+  w.post({ action: 'requestReset', login: 'E0125001' });
+  assert.equal(w.mail.length, 2, 'so the student can try again at once');
 });
 
 test('the code is stored hashed in Resets [Login | CodeHash | ExpiresAt | Tries]', () => {
@@ -226,11 +230,14 @@ test('confirmReset refuses a short password before touching the code', () => {
 test('teacher reset: temp password, MustChange = yes, sessions ended; login reports mustChange', () => {
   const w = makeWorld();
   const a = w.post({ action: 'login', rollNo: 'ravi@example.com', password: 'ravipass' });
-  assert.equal(a.student.mustChange, undefined);
+  assert.equal(a.mustChange, false, 'mustChange is at the top level of the login reply');
   assert.equal(w.ctx.teacherResetPassword('nobody', 'temp123').success, false);
   assert.equal(w.ctx.teacherResetPassword('ravi@example.com', 'abc').success, false, 'too short');
+  w.post({ action: 'requestReset', login: 'ravi@example.com' });
   const r = w.ctx.teacherResetPassword(' Ravi@Example.com ', 'temp123');
   assert.equal(r.success, true);
+  assert.equal(r.name, 'Ravi K');
+  assert.equal(w.sheets.Resets.rows.length, 1, 'pending codes cleared');
   assert.equal(w.sheets.Students.rows[0][5], 'MustChange');
   assert.equal(w.student('ravi@example.com')[5], 'yes');
   assert.ok(w.student('ravi@example.com')[1].startsWith('sha256$'));
@@ -238,12 +245,12 @@ test('teacher reset: temp password, MustChange = yes, sessions ended; login repo
   assert.equal(w.post({ action: 'getProgress', token: a.student.token, courseId: 'course_python' }).code, 'SESSION');
   assert.equal(w.post({ action: 'login', rollNo: 'ravi@example.com', password: 'ravipass' }).success, false);
   const b = w.post({ action: 'login', rollNo: 'ravi@example.com', password: 'temp123' });
-  assert.equal(b.student.mustChange, true);
+  assert.equal(b.mustChange, true);
   // The student now picks their own; MustChange clears.
   const c = w.post({ action: 'changePassword', token: b.student.token, oldPassword: 'temp123', newPassword: 'mychoice' });
   assert.equal(c.success, true);
   assert.equal(w.student('ravi@example.com')[5], '');
-  assert.equal(w.post({ action: 'login', rollNo: 'ravi@example.com', password: 'mychoice' }).student.mustChange, undefined);
+  assert.equal(w.post({ action: 'login', rollNo: 'ravi@example.com', password: 'mychoice' }).mustChange, false);
 });
 
 test('changePassword: needs a live sign-in and the current password', () => {
@@ -254,11 +261,13 @@ test('changePassword: needs a live sign-in and the current password', () => {
   assert.match(w.post({ action: 'changePassword', token: a.student.token, oldPassword: 'wrong', newPassword: 'brandnew' }).message, /current password/);
   assert.match(w.post({ action: 'changePassword', token: a.student.token, oldPassword: 'test1', newPassword: 'short' }).message, /6 characters/);
   assert.equal(w.post({ action: 'changePassword', token: a.student.token, oldPassword: 'test1', newPassword: 'test1' }).success, false);
+  w.post({ action: 'getProgress', token: other.student.token, courseId: 'course_python' });   // cache the other token
   const ok = w.post({ action: 'changePassword', token: a.student.token, oldPassword: 'test1', newPassword: 'brandnew' });
   assert.equal(ok.success, true);
-  assert.equal(w.sessionsOf('E0125001'), 1, 'only the fresh sign-in is left');
+  assert.equal(ok.message, 'Your password has been changed.');
+  assert.equal(w.sessionsOf('E0125001'), 1, 'only this sign-in is left');
   assert.equal(w.post({ action: 'getProgress', token: other.student.token, courseId: 'course_python' }).code, 'SESSION', 'other devices signed out');
-  assert.equal(w.post({ action: 'getProgress', token: ok.student.token, courseId: 'course_python' }).success, true);
+  assert.equal(w.post({ action: 'getProgress', token: a.student.token, courseId: 'course_python' }).success, true, 'this device stays signed in');
 });
 
 test('the new actions refuse GET (passwords never in a web address)', () => {

@@ -42,7 +42,8 @@ export default function Login({ onLogin, onBack, notice }) {
     setLoading(true); setError('');
     const result = await loginStudent(rollNo.trim(), password.trim());
     setLoading(false);
-    if (result.success) { onLogin(result.student, { keep }); }
+    // mustChange (top level of the reply): a teacher reset this password.
+    if (result.success) { onLogin({ ...result.student, mustChange: !!result.mustChange }, { keep }); }
     else { setError(result.message || 'Invalid credentials. Please try again.'); }
   }
 
@@ -277,7 +278,7 @@ export function ChangePassword({ student, forced, onDone, onCancel, onSignOff })
     setLoading(true); setError('');
     const r = await changePassword(student, oldPassword.trim(), password);
     setLoading(false);
-    if (r.success && r.student) onDone(r.student);
+    if (r.success) onDone({ ...student, mustChange: false });   // this sign-in stays; other devices are signed out
     else if (r.code === 'SESSION') onSignOff('Your sign-in has expired. Please sign in again.');
     else setError(r.message || 'Could not change your password. Please try again.');
   }
