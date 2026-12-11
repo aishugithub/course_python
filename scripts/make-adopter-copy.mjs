@@ -42,7 +42,7 @@ function removeLink(p) {
 const EXCLUDE = [
   /^MED PYTHON LAB\//, /^Claude outputs\//, /^Teacher Dashboard\//, /^Teacher Adoption\//,
   /^Foothold python_branding\//, /^adopters\//, /^scripts\/make-adopter-copy\.mjs$/,
-  /^src\/shell\/report\//, /^src\/shell\/LabCertificate\.jsx$/, /^src\/shell\/labCompletion\.js$/,
+  /^scripts\/test-passwords\.cjs$/, /^src\/shell\/report\//, /^src\/shell\/LabCertificate\.jsx$/, /^src\/shell\/labCompletion\.js$/,
   /^src\/lessons\/UnitLAB/, /^src\/lessons_legacy\//,
   /^public\/miniproject-guide\.html$/, /^public\/fonts\/report\//, /^public\/brand\/sriher-logo\.png$/,
   /^public\/sitemap\.xml$/, /^public\/teachers\//, /^SETUP_CHECKLIST\.md$/, /^README\.md$/,

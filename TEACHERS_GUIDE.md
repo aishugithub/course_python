@@ -41,14 +41,15 @@ Sign in to Google with the account that should hold your class records.
 
 1. Open this link and press **Make a copy**:
    **https://docs.google.com/spreadsheets/d/1317jn76PiYFnZikqy4JLZTyl3JRIn9NTUZ4SjMSo4Qc/copy**
-   You get your own Sheet with both scripts already attached (`Code.gs` and
-   `ClassDashboard.gs`); there is nothing to paste. Rename it, for example
+   You get your own Sheet with the scripts already attached (`Code.gs`,
+   `ClassDashboard.gs` and `Passwords.gs`); there is nothing to paste. Rename it, for example
    `Python course records`.
 2. In your copy: **Extensions → Apps Script**. In the toolbar, pick the function
    **`setupSheets`** and press **Run**. Google asks for permission: choose your account,
    then **Advanced → Go to Foothold course records (unsafe) → Allow**. ("Unsafe" only
    means Google has not reviewed this script; it is the script in your own Sheet.)
-   Google lists what the script may do: use this Sheet, run once a week, and connect to
+   Google lists what the script may do: use this Sheet, send email as you (the 6-digit
+   codes for students who forgot their password), run once a week, and connect to
    an external service (that is the weekly usage signal, see *Credit and the usage
    signal* below). This creates the `Students` and `Progress` tabs. Run it once. It
    refuses to run on a Sheet that already has students, so it can never wipe a class.
@@ -113,9 +114,15 @@ feedback form. The name and role printed on it are under `certificate` in
 
 - **They register themselves** with an email and a password of their choice, or
 - **you add them**: one row each in the `Students` tab — `RollNo | Password | Name |
-  Batch | Email`. They sign in with the roll number. The password you type is replaced
+  Batch | Email` (column F, `MustChange`, is filled in by the site). They sign in with the roll number. The password you type is replaced
   by a scrambled form the first time they sign in, so nobody can read it afterwards.
-- **Forgotten password:** type a new one into that student's `Password` cell.
+- **Forgotten password:** students press **Forgot password?** on the sign-in screen and
+  get a 6-digit code by email (to their `Email` column, or their login if it is an
+  email), sent from your Google account. A student with no email, or whose code does not
+  arrive, asks you: in the Sheet choose **Foothold → Reset a student's password**, type
+  their login and a temporary password (or leave it empty for one to be made). They sign
+  in with it and must then choose their own. Students can also change their password
+  from the dashboard at any time.
 - **Progress** is in the `Progress` tab (one row per finished unit or exercise).
   **Events** has one row per lesson opened, finished or skipped.
 

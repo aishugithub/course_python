@@ -18,6 +18,7 @@
 function onOpen() {
   SpreadsheetApp.getUi().createMenu('Foothold')
     .addItem('Open class dashboard', 'openClassDashboard')
+    .addItem("Reset a student's password", 'menuResetPassword')   // Passwords.gs
     .addToUi();
   console.log("The Foothold menu is now in your Google Sheet. Go to the Sheet's browser tab "
     + '(reload it if the menu is not there) and choose  Foothold → Open class dashboard.');
